@@ -1,0 +1,83 @@
+.vc-brix { color: var(--text-normal); padding: 4px clamp(4px, 1.5vw, 20px) 12px; }
+.vc-brix-heading, .vc-brix header { display: flex; align-items: center; gap: 12px; }
+.vc-brix nav { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; }
+.vc-brix button, .vc-brix-heading button { cursor: pointer; }
+.vc-brix nav button, .vc-brix [role="alert"] button { color: var(--text-normal); background: var(--background-mod-subtle); padding: 8px 14px; border-radius: 8px; }
+.vc-brix nav button[aria-pressed="true"] { color: white; background: var(--brand-500, #5865f2); }
+.vc-brix section { max-height: 56vh; overflow-y: auto; display: grid; gap: 10px; padding: 2px; }
+.vc-brix article { padding: 14px 18px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--background-mod-subtle); overflow-wrap: anywhere; line-height: 1.5; }
+.vc-brix header { flex-wrap: wrap; gap: 6px 10px; }
+.vc-brix article time { margin-inline-start: auto; color: var(--text-muted); font-size: .82rem; }
+.vc-brix article p { white-space: pre-line; margin: 8px 0 0; }
+.vc-brix-photo { display: inline-flex; padding: 0; border-radius: 50%; background: transparent; }
+.vc-brix-photo img { border-radius: inherit; object-fit: cover; }
+@media (max-width: 600px) { .vc-brix article time { margin-inline-start: 0; } }
+
+.vc-brix summary { cursor: pointer; padding: 10px 4px; font-weight: 600; }
+.vc-brix details > a { display: inline-block; margin: 6px 0 12px; }
+.vc-brix details article + article { margin-top: 6px; }
+
+.vc-brix article, .vc-brix article *, .vc-brix-heading { user-select: text; }
+.vc-brix ::selection, .vc-brix-heading::selection { background: #3859b5; color: white; }
+.vc-brix-media { display: block; object-fit: contain; max-width: 100%; max-height: 320px; margin-top: 10px; border-radius: 6px; }
+.vc-brix-avatar { display: inline-flex; min-width: 80px; min-height: 80px; align-items: center; }
+.vc-brix-message { margin-top: 8px; white-space: pre-wrap; }
+.vc-brix-mention { color: var(--text-link); background: var(--background-mod-subtle); border-radius: 4px; padding: 0 3px; font: inherit; }
+
+.vc-brix-session { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.vc-lookup-image { display: block; background: transparent; border: 0; padding: 0; cursor: zoom-in; max-width: 100%; }
+.vc-lookup-servers { flex: 1 1 360px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) max-content; gap: 8px; margin-inline-start: 8px; }
+.vc-lookup-server-button { display: flex; align-items: center; gap: 5px; min-width: 0; padding: 5px 7px; border-radius: 6px; background: var(--background-mod-subtle); color: var(--text-normal); font-size: .75rem; }
+.vc-lookup-server-button:hover, .vc-lookup-server-button[aria-expanded="true"] { background: var(--background-mod-strong); }
+.vc-lookup-server-button img { border-radius: 50%; }
+.vc-lookup-server-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vc-lookup-native-invite { inline-size: min(300px, 85vw); max-block-size: 75vh; overflow: hidden auto; border-radius: 14px; }
+.vc-lookup-native-invite [id^="message-accessories-"] { margin: 0; padding: 0; width: 100%; min-width: 0; }
+.vc-lookup-native-invite [id^="message-accessories-"] > * { max-width: 100%; box-sizing: border-box; }
+/* Keep Discord's card in its original React context, exposing only its accessories branch. */
+.vc-lookup-native-invite :has([id^="message-accessories-"]) { display: contents; }
+.vc-lookup-native-invite :has([id^="message-accessories-"]) > :not([id^="message-accessories-"]):not(:has([id^="message-accessories-"])) { display: none; }
+.vc-lookup-native-invite [id^="message-content-"], .vc-lookup-native-invite [class*="ephemeralMessage"] { display: none; }
+.vc-lookup-title-mention, .vc-lookup-title-mention .mention, .vc-lookup-title-mention .mention * { font: inherit !important; color: inherit; }
+.vc-lookup-title-mention .mention { background: transparent; padding: 0; cursor: pointer; }
+.vc-lookup-title-mention .mention:hover { text-decoration: underline; }
+.vc-lookup-title-mention :is(img, svg, [class*="avatar" i], [role="img"]) { display: none; }
+@media (max-width: 650px) { .vc-lookup-servers { grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); margin-inline-start: 0; } }
+.vc-brix-heading { flex-wrap: wrap; width: 100%; }
+
+.vc-brix button.vc-lookup-context { display: block; width: fit-content; margin: 6px 0 0 auto; padding: 3px 8px; border-radius: 5px; font-size: .8rem; color: var(--text-muted); background: var(--background-mod-subtle); }
+.vc-brix button.vc-lookup-channel { background: transparent; color: inherit; padding: 0; font: inherit; }
+.vc-brix button.vc-lookup-channel:is(:hover, :focus-visible) { text-decoration: underline; }
+.vc-lookup-audio { display: block; width: min(300px, 100%); margin-top: 8px; }
+.vc-brix button.vc-lookup-context:is(:hover, :focus-visible) { color: var(--text-normal); text-decoration: underline; }
+
+.vc-lookup-author { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+.vc-lookup-more { justify-self: start; align-self: stretch; width: max-content; }
+.vc-lookup-server-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; padding: 12px; max-height: 60vh; overflow: auto; }
+.vc-lookup-server-list .vc-lookup-server-button { padding: 12px; gap: 10px; text-align: start; font-size: .95rem; }
+.vc-lookup-server-list .vc-lookup-server-button span { white-space: normal; overflow-wrap: anywhere; }
+.vc-lookup-guild-card { inline-size: min(300px, 85vw); min-height: 162px; max-height: 75vh; overflow: auto; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--background-floating, #242429); color: var(--text-normal); }
+.vc-lookup-guild-cover { height: 72px; background: linear-gradient(130deg, #54596d, #343746); }
+.vc-lookup-guild-cover img { width: 100%; height: 100%; object-fit: cover; }
+.vc-lookup-guild-info { display: grid; gap: 8px; padding: 14px; }
+.vc-lookup-guild-info .vc-brix-photo { margin-top: -42px; width: fit-content; }
+.vc-lookup-guild-info :is(p, small),
+.vc-lookup-native-invite [class*="description" i] { color: #d4d7dd !important; }
+.vc-lookup-guild-info > button:not(.vc-brix-photo) { border-radius: 8px; padding: 8px; color: white; background: #087e49; cursor: pointer; }
+
+.vc-lookup-guild-info > strong { color: #fff; }
+.vc-lookup-author-avatar { display: inline-grid; place-items: center; flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--background-mod-subtle); font-size: 12px; }
+
+:is(.vc-brix section, .vc-lookup-server-list, .vc-lookup-native-invite, .vc-lookup-guild-card) { scrollbar-color: auto; scrollbar-width: auto; }
+:is(.vc-brix section, .vc-lookup-server-list, .vc-lookup-native-invite, .vc-lookup-guild-card)::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
+:is(.vc-brix section, .vc-lookup-server-list, .vc-lookup-native-invite, .vc-lookup-guild-card)::-webkit-scrollbar-track { background: transparent; }
+:is(.vc-brix section, .vc-lookup-server-list, .vc-lookup-native-invite, .vc-lookup-guild-card)::-webkit-scrollbar-thumb { background: var(--scrollbar-thin-thumb, #62646e); border-radius: 999px; }
+:is(.vc-brix section, .vc-lookup-server-list, .vc-lookup-native-invite, .vc-lookup-guild-card)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+:is(.vc-brix section, .vc-lookup-server-list, .vc-lookup-native-invite, .vc-lookup-guild-card)::-webkit-scrollbar-corner { background: transparent; }
+:is(.vc-brix section, .vc-lookup-server-list, .vc-lookup-native-invite, .vc-lookup-guild-card)::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--scrollbar-thin-thumb, #62646e) 84%, white); }
+
+.vc-lookup-native-video { margin-top: 10px; max-width: 100%; }
+.vc-lookup-native-video :has([id^="message-accessories-"]) { display: contents; }
+.vc-lookup-native-video :has([id^="message-accessories-"]) > :not([id^="message-accessories-"]):not(:has([id^="message-accessories-"])) { display: none; }
+.vc-lookup-native-video [id^="message-accessories-"] { margin: 0; padding: 0; min-width: 0; max-width: 100%; }
