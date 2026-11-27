@@ -1,0 +1,74 @@
+.vc-notify-local-select {
+    position: relative;
+    min-width: 0;
+}
+
+.vc-notify-local-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--input-border, #383940);
+    border-radius: 8px;
+    background: var(--input-background, #202024);
+    color: var(--text-normal, #e4e4e7);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.vc-notify-local-select-trigger:focus-visible {
+    outline: 2px solid var(--brand-500, #5865f2);
+    outline-offset: -2px;
+}
+
+.vc-notify-local-select-trigger span,
+.vc-notify-local-select-option span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-notify-local-select svg {
+    flex-shrink: 0;
+}
+
+.vc-notify-local-select-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    box-sizing: border-box;
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid var(--input-border, #383940);
+    border-radius: 8px;
+    background: var(--background-secondary, #2b2d31);
+    box-shadow: 0 8px 24px #0005;
+    scrollbar-width: thin;
+    scrollbar-color: #4b4d56 transparent;
+}
+
+.vc-notify-local-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 8px;
+    border-radius: 4px;
+    color: var(--text-normal, #e4e4e7);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.vc-notify-local-select-active,
+.vc-notify-local-select-option[aria-selected="true"] {
+    background: var(--background-modifier-selected, #3b3d44);
+}

@@ -1,0 +1,176 @@
+.vc-animated-notification-stack {
+    --vc-animated-notification-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+    position: fixed;
+    z-index: 2147483647;
+    inset-inline-end: 8px;
+    inset-block-start: 38px;
+    box-sizing: border-box;
+    display: grid;
+    gap: 8px;
+    width: min(416px, calc(100vw - 16px));
+    max-height: calc(100dvh - 54px);
+    padding: 8px;
+    overflow: auto;
+    scrollbar-width: thin;
+    pointer-events: none;
+    font-family: var(--font-primary, inherit);
+}
+
+.vc-animated-notification-stack[data-position="bottom-right"] {
+    inset-block: auto 8px;
+}
+
+.vc-animated-notification-row {
+    position: relative;
+}
+
+.vc-animated-notification-card {
+    --vc-animated-notification-motion: translateY(-8px) scale(0.96);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 4px;
+    border: 1px solid var(--border-subtle, #80808024);
+    border-radius: 16px;
+    background: var(--background-base-low, var(--background-primary));
+    box-shadow: 0 4px 12px -6px #0005;
+    color: var(--text-strong, var(--text-normal));
+    pointer-events: auto;
+    transition:
+        opacity 240ms var(--vc-animated-notification-ease),
+        transform 240ms var(--vc-animated-notification-ease),
+        scale 180ms var(--vc-animated-notification-ease);
+}
+
+.vc-animated-notification-card[data-closing="true"] {
+    opacity: 0;
+    transform: var(--vc-animated-notification-motion);
+    transition-duration: 160ms;
+    pointer-events: none;
+}
+
+@starting-style {
+    .vc-animated-notification-card {
+        opacity: 0;
+        transform: var(--vc-animated-notification-motion);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .vc-animated-notification-row:hover .vc-animated-notification-card:not([data-closing="true"]) {
+        scale: 1.02;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-animated-notification-card {
+        --vc-animated-notification-motion: none;
+    }
+}
+
+.vc-animated-notification-body,
+.vc-animated-notification-close {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.vc-animated-notification-body {
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 15px 8px 8px 15px;
+    padding: 12px 0 12px 12px;
+    text-align: start;
+}
+
+.vc-animated-notification-card button {
+    cursor: pointer;
+}
+
+.vc-animated-notification-icon {
+    display: grid;
+    flex: 0 0 40px;
+    inline-size: 40px;
+    block-size: 40px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #5a49ad;
+    color: white;
+}
+
+.vc-animated-notification-card[data-source="relationship"] .vc-animated-notification-icon {
+    background: #a43c64;
+}
+
+.vc-animated-notification-icon img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.vc-animated-notification-copy {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+    overflow-wrap: anywhere;
+}
+
+.vc-animated-notification-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.vc-animated-notification-heading strong {
+    min-width: 0;
+    font-weight: 650;
+}
+
+.vc-animated-notification-heading time,
+.vc-animated-notification-detail {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.vc-animated-notification-heading time::before {
+    content: "·";
+    margin-inline-end: 6px;
+}
+
+.vc-animated-notification-description {
+    color: var(--text-default, var(--text-normal));
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.vc-animated-notification-close {
+    display: grid;
+    inline-size: 28px;
+    block-size: 28px;
+    place-items: center;
+    margin: 8px 8px 0 0;
+    padding: 0;
+    border-radius: 8px;
+    color: var(--text-muted);
+}
+
+.vc-animated-notification-close:hover {
+    background: var(--background-modifier-hover);
+    color: var(--text-strong, var(--text-normal));
+}
+
+.vc-animated-notification-card button:focus-visible {
+    outline: 2px solid var(--focus-primary, #838cf6);
+    outline-offset: -2px;
+}
