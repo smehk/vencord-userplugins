@@ -11,9 +11,9 @@ import { SelectedChannelStore, showToast } from "@webpack/common";
 
 const RTCConnectionStore = findStoreLazy("RTCConnectionStore");
 
-migratePluginSettings("soundboard du 77 hewew", "fauCassette");
+migratePluginSettings("JoinSound", "soundboard du 77 hewew", "fauCassette");
 
-const Native = VencordNative.pluginHelpers["soundboard du 77 hewew"] as PluginNative<typeof import("./native")>;
+const Native = VencordNative.pluginHelpers["JoinSound"] as PluginNative<typeof import("./native")>;
 const settings = definePluginSettings({
     onMove: {
         type: OptionType.BOOLEAN,
@@ -62,7 +62,7 @@ function check() {
     const attempt = revision;
     void Native.playCassette().catch(error => {
         if (attempt !== revision) return;
-        console.error("[soundboard du 77 hewew]", error);
+        console.error("[JoinSound]", error);
         showToast({ text: "Cassette indisponible. Vérifie que Voicemeeter est ouvert.", position: "top" });
     }).finally(() => {
         if (attempt === revision) {
@@ -80,8 +80,8 @@ function scheduleCheck() {
 }
 
 export default definePlugin({
-    name: "soundboard du 77 hewew",
-    description: "Charge ton fichier audio dans la cassette de Voicemeeter. Sur la cassette, active la sortie qui alimente ton micro dans Discord (par exemple B1). Rejoins un salon vocal. La lecture démarre dès que Discord affiche « Voix connectée ».",
+    name: "JoinSound",
+    description: "Joue automatiquement le son chargé dans la cassette de Voicemeeter dès que tu rejoins un salon vocal Discord.",
     authors: [{ name: "0fau", id: 0n }],
     settings,
     start() {

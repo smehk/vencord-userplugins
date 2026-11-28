@@ -1,21 +1,25 @@
 # Plugins utilisateurs pour Vencord
 
-Sept plugins à installer dans une copie de Vencord compilée depuis les sources.
+Neuf plugins à installer dans une copie de Vencord compilée depuis les sources.
 
 | Dossier à copier dans src/userplugins | Nom dans Vencord | Fonction et dépendances |
 | --- | --- | --- |
-| [autoWatch](autoWatch/) | AutoWatch | Ouvre les partages d’écran des personnes sélectionnées dans ton salon vocal. La liste se règle depuis le menu d’un utilisateur. |
-| [in-role](in-role/) | InRole | Affiche les membres d’un rôle depuis son menu ou avec la commande /inrole. La liste dépend des membres chargés par Discord et peut être incomplète. Le code conserve l’attribution d’origine à nin0dev. |
-| [lastOnline](lastOnline/) | LastOnline | Indique la dernière présence observée dans les messages privés et les listes de membres. L’historique est local et dépend des présences reçues par le client. |
+| [AutoWatch](AutoWatch/) | AutoWatch | Ouvre les partages d’écran des personnes sélectionnées dans ton salon vocal. La liste se règle depuis le menu d’un utilisateur. |
+| [InRole](InRole/) | InRole | Affiche les membres d’un rôle depuis son menu ou avec la commande /inrole. La liste dépend des membres chargés par Discord et peut être incomplète. Le code conserve l’attribution d’origine à nin0dev. |
+| [LastOnline](LastOnline/) | LastOnline | Indique la dernière présence observée dans les messages privés et les listes de membres. L’historique est local et dépend des présences reçues par le client. |
 | [Lookup](Lookup/) | UserLookup | Ouvre une fiche d’activité depuis le menu utilisateur. Nécessite Discord Desktop avec Vencord et le service tiers BrixHub, auquel l’identifiant Discord recherché est transmis. La variable d’environnement KLIPY_APP_KEY est facultative pour les GIF Klipy. Laisse-la hors du dépôt. |
-| [plugin du hewew](plugin%20du%20hewew/) | soundboard du 77 hewew | Lance la cassette Voicemeeter lors de la connexion à un vocal. Nécessite Windows, Discord Desktop et Voicemeeter. Charge un fichier dans la cassette et active la sortie qui alimente le micro Discord, par exemple B1. |
-| [vc-followUser](vc-followUser/) | FollowUser | Suit les changements de salon vocal d’une personne choisie via son menu. Le cœur de la barre du haut arrête le suivi. Les droits Discord continuent de s’appliquer. |
-| [vc-notifyUserChanges](vc-notifyUserChanges/) | NotifyUserChanges | Suit les changements de présence, de profil, de pseudo, de vocal et d’activité des personnes sélectionnées. Inclut l’historique local, les styles et le composant de notifications animées. |
+| [JoinSound](JoinSound/) | JoinSound | Joue automatiquement le son chargé dans la cassette de Voicemeeter dès que tu rejoins un salon vocal Discord. Nécessite Windows, Discord Desktop et Voicemeeter. Charge un fichier dans la cassette et active la sortie qui alimente le micro Discord, par exemple B1. |
+| [FollowUser](FollowUser/) | FollowUser | Suit les changements de salon vocal d’une personne choisie via son menu. Le cœur de la barre du haut arrête le suivi. Les droits Discord continuent de s’appliquer. |
+| [NotifyUserChanges](NotifyUserChanges/) | NotifyUserChanges | Suit les changements de présence, de profil, de pseudo, de vocal et d’activité des personnes sélectionnées. Inclut l’historique local, les styles et le composant de notifications animées. |
+| [StreamPopout](StreamPopout/) | StreamPopout | Ouvre chaque partage d’écran dans sa propre fenêtre redimensionnable. Plusieurs fenêtres peuvent rester ouvertes. |
+| [StreamZoom](StreamZoom/) | StreamZoom | Étend le zoom des partages d’écran à tout le lecteur, bandes noires comprises. |
 
 ## Installation et activation
 
+Sur Windows, [Vencord Manager](https://github.com/smehk/vencord-manager-downloads) facilite la compilation et l’application des plugins à Discord. Tu peux aussi suivre les étapes manuelles ci-dessous.
+
 1. Prépare une copie de [Vencord depuis les sources](https://docs.vencord.dev/installing/) avec Git, Node.js et la version de pnpm indiquée dans le package.json de ton checkout.
-2. Dans Vencord, crée le dossier src/userplugins si nécessaire. Copie directement chaque dossier souhaité depuis ce dépôt dans src/userplugins, sans ajouter de dossier intermédiaire. Par exemple, AutoWatch doit se trouver dans src/userplugins/autoWatch/index.tsx.
+2. Dans Vencord, crée le dossier src/userplugins si nécessaire. Copie directement chaque dossier souhaité depuis ce dépôt dans src/userplugins, sans ajouter de dossier intermédiaire. Par exemple, AutoWatch doit se trouver dans src/userplugins/AutoWatch/index.tsx.
 3. Depuis la racine de Vencord, exécute les commandes suivantes.
 
        pnpm install --frozen-lockfile
