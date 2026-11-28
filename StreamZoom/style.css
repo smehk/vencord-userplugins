@@ -1,0 +1,8 @@
+div[data-vc-stream-zoom-fill] {
+    overflow: visible;
+    clip-path: inset(var(--vc-stream-zoom-clip, 0px));
+}
+
+[data-vc-stream-zoom-unclip] {
+    overflow: visible !important;
+}
