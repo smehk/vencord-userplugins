@@ -5,7 +5,7 @@ Neuf plugins à installer dans une copie de Vencord compilée depuis les sources
 | Dossier à copier dans src/userplugins | Nom dans Vencord | Fonction et dépendances |
 | --- | --- | --- |
 | [AutoWatch](AutoWatch/) | AutoWatch | Ouvre les partages d’écran des personnes sélectionnées dans ton salon vocal. La liste se règle depuis le menu d’un utilisateur. |
-| [InRole](InRole/) | InRole | Affiche les membres d’un rôle depuis son menu ou avec la commande /inrole. La liste dépend des membres chargés par Discord et peut être incomplète. Le code conserve l’attribution d’origine à nin0dev. |
+| [InRole](InRole/) | InRole | Affiche les membres d’un rôle depuis son menu ou avec la commande /inrole. La liste dépend des membres chargés par Discord et peut être incomplète. |
 | [LastOnline](LastOnline/) | LastOnline | Indique la dernière présence observée dans les messages privés et les listes de membres. L’historique est local et dépend des présences reçues par le client. |
 | [Lookup](Lookup/) | UserLookup | Ouvre une fiche d’activité depuis le menu utilisateur. Nécessite Discord Desktop avec Vencord et le service tiers BrixHub, auquel l’identifiant Discord recherché est transmis. La variable d’environnement KLIPY_APP_KEY est facultative pour les GIF Klipy. Laisse-la hors du dépôt. |
 | [JoinSound](JoinSound/) | JoinSound | Joue automatiquement le son chargé dans la cassette de Voicemeeter dès que tu rejoins un salon vocal Discord. Nécessite Windows, Discord Desktop et Voicemeeter. Charge un fichier dans la cassette et active la sortie qui alimente le micro Discord, par exemple B1. |
