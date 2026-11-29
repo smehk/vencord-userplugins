@@ -1,6 +1,6 @@
 # Plugins utilisateurs pour Vencord
 
-Neuf plugins à installer dans une copie de Vencord compilée depuis les sources.
+Dix plugins à installer dans une copie de Vencord compilée depuis les sources.
 
 | Dossier à copier dans src/userplugins | Nom dans Vencord | Fonction et dépendances |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Neuf plugins à installer dans une copie de Vencord compilée depuis les sources
 | [NotifyUserChanges](NotifyUserChanges/) | NotifyUserChanges | Suit les changements de présence, de profil, de pseudo, de vocal et d’activité des personnes sélectionnées. Inclut l’historique local, les styles et le composant de notifications animées. |
 | [StreamPopout](StreamPopout/) | StreamPopout | Ouvre chaque partage d’écran dans sa propre fenêtre redimensionnable. Plusieurs fenêtres peuvent rester ouvertes. |
 | [StreamZoom](StreamZoom/) | StreamZoom | Étend le zoom des partages d’écran à tout le lecteur, bandes noires comprises. |
+| [SpeakingColors](SpeakingColors/) | SpeakingColors | Personnalise les anneaux de parole et leur halo, avec une couleur commune et des exceptions par personne. Chaque emplacement est réglable séparément, y compris la photo de profil en bas à gauche. Le menu utilisateur donne accès au sélecteur de couleur et aux paramètres. Aucune dépendance supplémentaire. |
 
 ## Installation et activation
 

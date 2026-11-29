@@ -1,0 +1,94 @@
+.vc-speaking-colors-picker {
+    display: grid;
+    gap: 12px;
+    max-width: 340px;
+}
+.vc-speaking-colors-plane {
+    position: relative;
+    height: 145px;
+    border-radius: 8px;
+    cursor: crosshair;
+    touch-action: none;
+}
+.vc-speaking-colors-thumb {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #0008;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.vc-speaking-colors-hue {
+    appearance: none;
+    height: 12px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta, red);
+}
+.vc-speaking-colors-hue::-webkit-slider-thumb {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: currentColor;
+    box-shadow: 0 0 0 1px #0008;
+}
+.vc-speaking-colors-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-block: 8px;
+}
+.vc-speaking-colors-swatch {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+.vc-speaking-colors-wheel {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, white, transparent 72%), conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+}
+
+:has(> .vc-speaking-colors-menu-settings) {
+    position: relative;
+}
+
+.vc-speaking-colors-menu-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline-end: 28px;
+}
+
+.vc-speaking-colors-menu-label .vc-speaking-colors-wheel {
+    flex: none;
+}
+
+.vc-speaking-colors-menu-settings {
+    position: absolute;
+    inset-inline-end: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.vc-speaking-colors-menu-settings:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
