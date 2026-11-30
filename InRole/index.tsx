@@ -19,6 +19,7 @@ import { GuildMember } from "@vencord/discord-types";
 import { GuildMemberStore, GuildRoleStore, Menu, Parser } from "@webpack/common";
 
 import { showInRoleModal } from "./RoleMembersModal";
+import { startUpdater, stopUpdater } from "./updater";
 
 const DeveloperMode = getUserSettingLazy<boolean>("appearance", "developerMode");
 let restoreDeveloperMode = false;
@@ -42,6 +43,7 @@ export default definePlugin({
     authors: [Devs.nin0dev],
     dependencies: ["UserSettingsAPI"],
     start() {
+        startUpdater("InRole", "InRole");
         // DeveloperMode needs to be enabled for the context menu to be shown
         developerModeUpdate = developerModeUpdate.then(async () => {
             if (!DeveloperMode) return;
@@ -50,6 +52,7 @@ export default definePlugin({
         }).catch(error => logger.error("Failed to enable developer mode", error));
     },
     stop() {
+        stopUpdater();
         developerModeUpdate = developerModeUpdate.then(async () => {
             if (!DeveloperMode) return;
             if (restoreDeveloperMode && DeveloperMode.getSetting()) await DeveloperMode.updateSetting(false);

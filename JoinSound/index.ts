@@ -9,6 +9,8 @@ import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { findStoreLazy } from "@webpack";
 import { SelectedChannelStore, showToast } from "@webpack/common";
 
+import { startUpdater, stopUpdater } from "./updater";
+
 const RTCConnectionStore = findStoreLazy("RTCConnectionStore");
 
 migratePluginSettings("JoinSound", "soundboard du 77 hewew", "fauCassette");
@@ -85,6 +87,7 @@ export default definePlugin({
     authors: [{ name: "0fau", id: 0n }],
     settings,
     start() {
+        startUpdater("JoinSound", "JoinSound");
         running = true;
         void Native.prepare().catch(console.error);
         channel = SelectedChannelStore?.getVoiceChannelId() || undefined;
@@ -93,6 +96,7 @@ export default definePlugin({
         RTCConnectionStore?.addChangeListener(scheduleCheck);
     },
     stop() {
+        stopUpdater();
         running = false;
         pending = false;
         revision++;

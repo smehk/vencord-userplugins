@@ -12,6 +12,8 @@ import { User } from "@vencord/discord-types";
 import { findByPropsLazy, findComponentByCodeLazy } from "@webpack";
 import { ChannelStore, Menu, PermissionsBits, PermissionStore, React, SelectedChannelStore, showToast, UserStore, VoiceStateStore } from "@webpack/common";
 
+import { startUpdater, stopUpdater } from "./updater";
+
 const ChannelActions = findByPropsLazy("selectVoiceChannel", "disconnect") as {
     selectVoiceChannel(channelId: string): void | Promise<void>;
     disconnect(): void | Promise<void>;
@@ -206,9 +208,11 @@ export default definePlugin({
         }
     },
     start() {
+        startUpdater("FollowUser", "FollowUser");
         setFollowed("");
     },
     stop() {
+        stopUpdater();
         setFollowed("");
     }
 });

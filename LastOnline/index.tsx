@@ -11,6 +11,8 @@ import definePlugin, { OptionType } from "@utils/types";
 import { User } from "@vencord/discord-types";
 import { PresenceStore, React, showToast, UserStore } from "@webpack/common";
 
+import { startUpdater, stopUpdater } from "./updater";
+
 const settings = definePluginSettings({
     history: { type: OptionType.CUSTOM, default: {} as Record<string, Record<string, number>> },
     clearHistory: {
@@ -129,6 +131,7 @@ export default definePlugin({
     settings,
     renderMemberListDecorator: ({ user }) => <RecentlyOffline user={user} />,
     start() {
+        startUpdater("LastOnline", "LastOnline");
         generation++;
         enabled = true;
         accountId = undefined;
@@ -137,6 +140,7 @@ export default definePlugin({
         refreshTimer = setInterval(refresh, 60_000);
     },
     stop() {
+        stopUpdater();
         enabled = false;
         generation++;
         clearInterval(refreshTimer);

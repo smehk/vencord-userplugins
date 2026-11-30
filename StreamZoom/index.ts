@@ -11,6 +11,8 @@ import definePlugin from "@utils/types";
 import { React, useLayoutEffect, useState } from "@webpack/common";
 import type { ComponentType, Context, Key } from "react";
 
+import { startUpdater, stopUpdater } from "./updater";
+
 type VideoProps = Record<string, unknown>;
 type VideoComponent = ComponentType<VideoProps>;
 
@@ -263,5 +265,13 @@ export default definePlugin({
             x: 0.5 + (viewport.centerX - pan.x) / width,
             y: 0.5 + (viewport.centerY - pan.y) / height,
         };
+    },
+
+    start() {
+        startUpdater("StreamZoom", "StreamZoom");
+    },
+
+    stop() {
+        stopUpdater();
     },
 });

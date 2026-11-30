@@ -18,6 +18,7 @@ import { ContextMenuApi, Menu, Modal, openModal, ReactDOM, useLayoutEffect, useR
 import type { CSSProperties } from "react";
 
 import { ColorPicker, hexColor } from "./ColorPicker";
+import { startUpdater, stopUpdater } from "./updater";
 
 const nativeGreen = "#43a25a";
 const settings = definePluginSettings({
@@ -199,6 +200,7 @@ export default definePlugin({
     flux: { CONNECTION_OPEN: refreshSpeakingStyle, CURRENT_USER_UPDATE: refreshSpeakingStyle },
 
     start() {
+        startUpdater("SpeakingColors", "SpeakingColors");
         speakingStyle = document.createElement("style");
         document.head.append(speakingStyle);
         refreshSpeakingStyle();
@@ -206,6 +208,7 @@ export default definePlugin({
     },
 
     stop() {
+        stopUpdater();
         SettingsStore.removePrefixChangeListener("plugins.SpeakingColors", refreshSpeakingStyle);
         speakingStyle?.remove();
         speakingStyle = undefined;

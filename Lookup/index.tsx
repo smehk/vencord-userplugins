@@ -16,6 +16,8 @@ import type { MessageAttachment, RenderModalProps, User } from "@vencord/discord
 import { findByCodeLazy, findComponentByCodeLazy } from "@webpack";
 import { ChannelRouter, ChannelStore, Constants, GuildMemberCountStore, GuildStore, IconUtils, Menu, Modal, NavigationRouter, openMediaModal, openModal, Parser, PermissionsBits, PermissionStore, Popout, React, RestAPI, SelectedChannelStore, UserStore, UserUtils } from "@webpack/common";
 
+import { startUpdater, stopUpdater } from "./updater";
+
 migratePluginSettings("UserLookup", "BrixLookup");
 const NativeMention = findComponentByCodeLazy(".USER_MENTION)");
 const Native = VencordNative.pluginHelpers.UserLookup as PluginNative<typeof import("./native")>;
@@ -588,5 +590,13 @@ export default definePlugin({
     name: "UserLookup",
     description: "Affiche la fiche d’activité fournie par BrixHub, un service tiers, après accord et sur demande.",
     authors: [{ name: "0fau", id: 0n }],
-    contextMenus: { "user-context": menu }
+    contextMenus: { "user-context": menu },
+
+    start() {
+        startUpdater("UserLookup", "Lookup");
+    },
+
+    stop() {
+        stopUpdater();
+    },
 });

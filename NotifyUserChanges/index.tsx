@@ -21,6 +21,7 @@ import type { ComponentType, ReactNode } from "react";
 
 import { AnchoredSelect } from "./AnchoredSelect";
 import { Account, Action, actions, changesBetween, defaultPreferences, durationText, getLoggedStatusTransition, interruptSessions, LogEntry, notificationTarget, recordChange, Session, Snapshot, statusLabels } from "./model";
+import { startUpdater, stopUpdater } from "./updater";
 
 let account: Account = { people: {}, logs: [] };
 let ownerId: string | undefined;
@@ -571,6 +572,7 @@ export default definePlugin({
         return <HistoryIndicator key="vc-notify-history-indicator" />;
     },
     start() {
+        startUpdater("NotifyUserChanges", "NotifyUserChanges");
         enabled = true;
         paused = false;
         generation++;
@@ -580,6 +582,7 @@ export default definePlugin({
         refreshTimer = setInterval(refresh, 10_000);
     },
     stop() {
+        stopUpdater();
         enabled = false;
         clearNotifications();
         for (const store of [UserStore, PresenceStore, VoiceStateStore, GuildMemberStore, GuildStore]) store.removeChangeListener(scheduleScan);
