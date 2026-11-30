@@ -167,7 +167,7 @@ function refreshSpeakingStyle() {
     const shadow = sidebar ? "inset 0 0 0 1.5px " + token + glow : "none";
 
     // The account avatar shares Discord's native speaking shadow with other avatar components.
-    const profileAvatar = ':is([class^="panels_"],[class*=" panels_"]) :is([class^="avatarWrapper_"],[class*=" avatarWrapper_"])';
+    const profileAvatar = ':is([class^="accountPopoutButtonWrapper_"],[class*=" accountPopoutButtonWrapper_"])';
     const currentUserId = UserStore.getCurrentUser()?.id;
     const selectedProfileColor = currentUserId ? colors[currentUserId] : undefined;
     const profileColor = selectedProfileColor && hexColor.test(selectedProfileColor) ? selectedProfileColor : color;
