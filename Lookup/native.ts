@@ -4,12 +4,126 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { IpcMainInvokeEvent } from "electron";
+import { dialog, type IpcMainInvokeEvent } from "electron";
 
 type RecordData = Record<string, unknown>;
-type Section = "Messages" | "Mentions" | "Vocal" | "Médias" | "Streams" | "Identité";
-type Preview = { url: string; width?: number; height?: number; filename?: string; proxy?: string; mime?: string; size?: number; kind: "image" | "video" | "gifvideo" | "klipy" | "audio"; };
-type Row = { title: string; detail: string; date: string; link?: string; image?: string; group?: string; end?: string; previews?: Preview[]; markdown?: boolean; guildName?: string; channelName?: string; author?: { name: string; id: string; avatar?: string; }; channelId?: string; guildId?: string; messageId?: string; archive?: string; session?: { channel: string; guild: string; stream: boolean; minutes?: number; finish: string; ongoing: boolean; }; };
+type Section = "Messages" | "Mentions" | "Vocal" | "Médias" | "Streams" | "Identité" | "Historiques";
+type MediaService = "klipy" | "tenor" | "giphy";
+type Service = "brixhub" | MediaService;
+type Preview = { url: string; width?: number; height?: number; filename?: string; proxy?: string; mime?: string; size?: number; service?: Service; kind: "image" | "video" | "gifvideo" | "klipy" | "audio"; };
+type Row = { title: string; detail: string; date: string; link?: string; image?: string; group?: string; end?: string; previews?: Preview[]; markdown?: boolean; guildName?: string; channelName?: string; author?: { name: string; id: string; avatar?: string; }; channelId?: string; guildId?: string; messageId?: string; archive?: { id: string; hash: string; }; session?: { channel: string; guild: string; stream: boolean; minutes?: number; finish: string; ongoing: boolean; }; };
+
+const mediaServices: Record<MediaService, { name: string; data: string; }> = {
+    klipy: {
+        name: "Klipy (klipy.com)",
+        data: "ton adresse IP, l’URL ou l’identifiant du média et la clé KLIPY_APP_KEY si elle est définie. Pour un média chargé par Discord, des cookies ou un référent peuvent s’y ajouter."
+    },
+    tenor: {
+        name: "Tenor (tenor.com)",
+        data: "ton adresse IP et l’URL du média. Des cookies ou un référent peuvent s’y ajouter."
+    },
+    giphy: {
+        name: "Giphy (giphy.com)",
+        data: "ton adresse IP et l’URL du média. Des cookies ou un référent peuvent s’y ajouter."
+    }
+};
+const discordHosts = ["cdn.discordapp.com", "media.discordapp.net"];
+const discordProxyHosts = ["images-ext-1.discordapp.net", "images-ext-2.discordapp.net"];
+const klipyPageHosts = ["klipy.com", "www.klipy.com"];
+const klipyMediaHosts = ["static.klipy.com", "static1.klipy.com", "static2.klipy.com"];
+const tenorHosts = ["media.tenor.com", "media1.tenor.com"];
+const giphyHosts = ["media.giphy.com", "media0.giphy.com", "media1.giphy.com", "media2.giphy.com", "media3.giphy.com", "media4.giphy.com"];
+const thirdPartyHosts = new Map<string, Service>([
+    ...[...klipyPageHosts, ...klipyMediaHosts].map(host => [host, "klipy"] as const),
+    ...tenorHosts.map(host => [host, "tenor"] as const),
+    ...giphyHosts.map(host => [host, "giphy"] as const)
+]);
+const previewHosts = [...discordHosts, ...discordProxyHosts, ...thirdPartyHosts.keys()];
+const maxResponseSize = 8 * 1024 * 1024;
+
+// Kept in the main process only, so consent is never written to disk or synced with Vencord settings.
+const grants = new Map<Service, AbortController>();
+const prompts = new Map<Service, Promise<boolean>>();
+
+async function askConsent(service: MediaService) {
+    const { name, data } = mediaServices[service];
+    const { response } = await dialog.showMessageBox({
+        type: "warning",
+        title: "UserLookup",
+        message: `Autoriser les envois à ${name} ?`,
+        detail: `Données transmises : ${data}\n\nL’accord dure jusqu’à la fermeture complète de Discord. Tu peux le retirer dans la fiche. Les données déjà envoyées ne peuvent pas être rappelées.`,
+        buttons: ["Refuser", "Autoriser"],
+        defaultId: 0,
+        cancelId: 0,
+        noLink: true
+    });
+    if (response !== 1) return false;
+    grants.set(service, new AbortController());
+    return true;
+}
+
+// The profile shows the BrixHub notice, so page scripts can call this without a click.
+export function grantBrixHub(_: IpcMainInvokeEvent) {
+    if (!grants.has("brixhub")) grants.set("brixhub", new AbortController());
+    return [...grants.keys()];
+}
+
+export async function requestConsent(_: IpcMainInvokeEvent, service: MediaService) {
+    if (typeof service !== "string" || !Object.hasOwn(mediaServices, service)) throw new Error("Service inconnu.");
+    if (grants.has(service)) return true;
+    let prompt = prompts.get(service);
+    if (!prompt) {
+        prompt = askConsent(service).finally(() => prompts.delete(service));
+        prompts.set(service, prompt);
+    }
+    return prompt;
+}
+
+export function consents(_: IpcMainInvokeEvent) {
+    return [...grants.keys()];
+}
+
+export function revokeConsent(_: IpcMainInvokeEvent, service: Service) {
+    grants.get(service)?.abort();
+    grants.delete(service);
+    return [...grants.keys()];
+}
+
+function grantedSignal(service: Service) {
+    const grant = grants.get(service);
+    if (!grant) throw new Error("Accord requis avant de contacter ce service.");
+    return grant.signal;
+}
+
+function checkedUrl(value: string, hosts: string[]) {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.port || url.username || url.password || !hosts.includes(url.hostname)) throw new Error("Adresse non autorisée.");
+    return url;
+}
+
+function request(value: string, hosts: string[], signal: AbortSignal) {
+    return fetch(checkedUrl(value, hosts), {
+        credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
+        signal: AbortSignal.any([signal, AbortSignal.timeout(12000)])
+    });
+}
+
+async function readBody(response: Response) {
+    if (!response.body) return Buffer.alloc(0);
+    const reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done) return Buffer.concat(chunks);
+        total += value.length;
+        if (total > maxResponseSize) {
+            await reader.cancel();
+            throw new Error("Réponse trop volumineuse.");
+        }
+        chunks.push(value);
+    }
+}
 
 function object(value: unknown): value is RecordData {
     return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -25,28 +139,29 @@ function text(value: unknown) {
 
 function mediaLink(value: unknown) {
     try {
-        const url = new URL(text(value));
-        if (url.protocol === "https:" && ["cdn.discordapp.com", "media.discordapp.net"].includes(url.hostname) && !url.username && !url.password) return url.href;
+        return checkedUrl(text(value), discordHosts).href;
     } catch { /* A media item can have no URL. */ }
 }
 
 function preview(raw: unknown, hint: unknown, filename?: unknown, metadata?: RecordData): Preview[] {
     try {
-        const url = new URL(text(raw));
-        if (/^https:\/\/(?:www\.)?klipy\.com\/gifs\/[a-z0-9-]+\/?$/i.test(url.href)) return [{ url: url.pathname.split("/")[2], kind: "klipy" }];
-        if (url.protocol !== "https:" || url.username || url.password ||
-            !/^(?:static[12]?\.klipy\.com|cdn\.discordapp\.com|media\.discordapp\.net|images-ext-\d+\.discordapp\.net|media(?:\d+)?\.(?:tenor\.com|giphy\.com))$/.test(url.hostname)) return [];
+        const url = checkedUrl(text(raw), previewHosts);
+        const service = thirdPartyHosts.get(url.hostname);
+        if (klipyPageHosts.includes(url.hostname)) {
+            const slug = /^\/gifs\/([a-z0-9-]+)\/?$/i.exec(url.pathname)?.[1];
+            return slug ? [{ url: slug, kind: "klipy", service }] : [];
+        }
         const type = text(hint).toLowerCase();
         const path = text(filename) || url.pathname;
-        if (type.startsWith("audio/") || type === "audio" || type === "voice" || /\.(ogg|oga|opus|mp3|m4a|wav)$/i.test(path) || /\.(ogg|oga|opus)$/i.test(url.pathname)) return [{ url: url.href, kind: "audio" }];
-        if (type === "gifv") return [{ url: url.href, kind: "gifvideo" }];
+        if (type.startsWith("audio/") || type === "audio" || type === "voice" || /\.(ogg|oga|opus|mp3|m4a|wav)$/i.test(path) || /\.(ogg|oga|opus)$/i.test(url.pathname)) return [{ url: url.href, kind: "audio", service }];
+        if (type === "gifv") return [{ url: url.href, kind: "gifvideo", service }];
         if (type.startsWith("video") || /\.(mp4|mov|webm|m4v)$/i.test(path)) return [{
-            url: url.href, kind: "video", filename: text(filename) || url.pathname.split("/").pop(),
+            url: url.href, kind: "video", service, filename: text(filename) || url.pathname.split("/").pop(),
             proxy: mediaLink(metadata?.proxy_url), mime: type.startsWith("video/") ? type : undefined,
             width: Number(metadata?.width) || undefined, height: Number(metadata?.height) || undefined,
             size: Number(metadata?.size) || undefined
         }];
-        if (type.startsWith("image") || /\.(gif|png|jpe?g|webp|avif)$/i.test(path)) return [{ url: url.href, kind: "image" }];
+        if (type.startsWith("image") || /\.(gif|png|jpe?g|webp|avif)$/i.test(path)) return [{ url: url.href, kind: "image", service }];
     } catch { /* Ignore unavailable media. */ }
     return [];
 }
@@ -109,9 +224,8 @@ function histories(data: RecordData, id: string): Row[] {
     });
     const avatars = records(data.avatar_history).map((item, index) => {
         const hash = text(item.avatar);
-        const image = item.local_url && /^(a_)?[0-9a-f]{32}$/i.test(hash)
-            ? `https://brixhub.ru/api/dossier/avatar/${id}/${hash}` : mediaLink(item.cdn_url);
-        return { group: "Historique des avatars", title: `Avatar ${index + 1}`, detail: "", image: mediaLink(item.cdn_url), archive: image?.startsWith("https://brixhub.ru/") ? image : undefined,
+        const archive = item.local_url && /^(a_)?[0-9a-f]{32}$/i.test(hash) ? { id, hash } : undefined;
+        return { group: "Historique des avatars", title: `Avatar ${index + 1}`, detail: "", image: mediaLink(item.cdn_url), archive,
             date: text(item.first_seen), end: text(item.last_seen) };
     });
     return [...names, ...avatars];
@@ -133,7 +247,7 @@ function sourceChannel(item: RecordData) {
     return { guildId: text(item.guild_id ?? guild.id ?? guild.guild_id), channelId: text(item.channel_id ?? channel.id ?? channel.channel_id) };
 }
 
-function rows(section: Section, data: RecordData): Row[] {
+function rows(section: Section, data: RecordData, id: string): Row[] {
     switch (section) {
         case "Messages":
         case "Mentions":
@@ -179,27 +293,26 @@ function rows(section: Section, data: RecordData): Row[] {
                     date: text(item.joined_at)
                 }))
             ];
+        case "Historiques":
+            return histories(data, id);
     }
 }
 
-export async function lookup(_: IpcMainInvokeEvent, id: string, section: Section = "Messages") {
+export async function lookup(_: IpcMainInvokeEvent, id: string, section: Section) {
     if (typeof id !== "string" || !/^\d{17,20}$/.test(id)) throw new Error("Identifiant Discord invalide.");
     const routes: Record<Section, string> = {
         Messages: id + "?messages=60", Mentions: "mentions/" + id + "?limit=60",
         Vocal: id + "/voice?sessions=60&days=30", Médias: id + "/media?limit=60",
-        Streams: id + "/streams?limit=60", Identité: id + "/identity"
+        Streams: id + "/streams?limit=60", Identité: id + "/identity",
+        Historiques: id + "?messages=1"
     };
-    if (!Object.hasOwn(routes, section)) throw new Error("Rubrique inconnue.");
-    if (section === "Identité") {
-        const [profile, dossier] = await Promise.all([read(routes[section]), read(id + "?messages=1")]);
-        return { rows: [...histories(dossier, id), ...rows(section, profile)], servers: [] };
-    }
+    if (typeof section !== "string" || !Object.hasOwn(routes, section)) throw new Error("Rubrique inconnue.");
     const data = await read(routes[section]);
     const servers = section === "Messages" && Array.isArray(data.servers) ? data.servers.filter(object)
         .map(s => ({ id: text(s.guild_id), name: text(s.name), count: Number(s.message_count), image: guildImage(s) }))
         .filter(s => s.name && Number.isFinite(s.count) && s.count > 0)
         .sort((a, b) => b.count - a.count).slice(0, 10) : [];
-    return { rows: rows(section, data), servers };
+    return { rows: rows(section, data, id), servers };
 }
 
 export async function guildProfile(_: IpcMainInvokeEvent, id: string) {
@@ -224,60 +337,45 @@ function read(path: string) {
 }
 
 async function readAPI(path: string): Promise<RecordData> {
-    const response = await fetch("https://brixhub.ru/api/" + path, {
-        credentials: "omit", redirect: "error", signal: AbortSignal.timeout(12000)
-    });
+    const response = await request("https://brixhub.ru/api/" + path, ["brixhub.ru"], grantedSignal("brixhub"));
     if (response.status === 404) return {};
     if (!response.ok) throw new Error(`Le service a répondu HTTP ${response.status}.`);
-    const data: unknown = await response.json();
+    const data: unknown = JSON.parse((await readBody(response)).toString("utf8"));
     if (!object(data)) throw new Error("Format de fiche inattendu.");
     return data;
 }
 
-export async function avatar(_: IpcMainInvokeEvent, path: string) {
-    if (typeof path !== "string" || !/^https:\/\/brixhub\.ru\/api\/dossier\/avatar\/\d{17,20}\/(?:a_)?[0-9a-f]{32}$/i.test(path)) throw new Error("Avatar invalide.");
-    const response = await fetch(path, { credentials: "omit", redirect: "error", signal: AbortSignal.timeout(10000) });
-    return imageData(response);
+export async function avatar(_: IpcMainInvokeEvent, id: string, hash: string) {
+    if (typeof id !== "string" || !/^\d{17,20}$/.test(id) || typeof hash !== "string" || !/^(?:a_)?[0-9a-f]{32}$/i.test(hash)) throw new Error("Avatar invalide.");
+    return imageData(await request(`https://brixhub.ru/api/dossier/avatar/${id}/${hash}`, ["brixhub.ru"], grantedSignal("brixhub")));
 }
 
 async function imageData(response: Response) {
     const mime = response.headers.get("content-type")?.split(";")[0];
-    if (!response.ok || !mime || !/^image\/(png|jpeg|webp|gif|avif)$/.test(mime) || !response.body) throw new Error("Avatar indisponible.");
-    const reader = response.body.getReader();
-    const chunks: Uint8Array[] = [];
-    let total = 0;
-    for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        total += value.length;
-        if (total > 8 * 1024 * 1024) {
-            await reader.cancel();
-            throw new Error("Avatar trop volumineux.");
-        }
-        chunks.push(value);
-    }
-    return `data:${mime};base64,${Buffer.concat(chunks).toString("base64")}`;
+    if (!response.ok || !mime || !/^image\/(png|jpeg|webp|gif|avif)$/.test(mime) || !response.body) throw new Error("Image indisponible.");
+    return `data:${mime};base64,${(await readBody(response)).toString("base64")}`;
 }
 
 export async function klipyGif(_: IpcMainInvokeEvent, slug: string) {
     if (typeof slug !== "string" || !/^[a-z0-9-]{1,180}$/i.test(slug)) throw new Error("Lien Klipy invalide.");
-    const options = { credentials: "omit", redirect: "error", signal: AbortSignal.timeout(12000) } as const;
+    // Reuse the same signal for both requests so withdrawing consent also blocks the second one.
+    const signal = grantedSignal("klipy");
     const key = process.env.KLIPY_APP_KEY;
-    let src: string | undefined;
+    let src: unknown;
     if (key) {
-        const res = await fetch(`https://api.klipy.com/api/v1/${encodeURIComponent(key)}/gifs/items?slugs=${slug}`, options);
+        const res = await request(`https://api.klipy.com/api/v1/${encodeURIComponent(key)}/gifs/items?slugs=${slug}`, ["api.klipy.com"], signal);
         if (res.ok) {
-            const item = (await res.json()).data?.data?.[0];
+            const item = JSON.parse((await readBody(res)).toString("utf8")).data?.data?.[0];
             src = item?.file?.sm?.gif?.url ?? item?.file?.md?.gif?.url;
         }
     } else {
-        const page = await fetch("https://klipy.com/gifs/" + slug, options);
+        const page = await request("https://klipy.com/gifs/" + slug, ["klipy.com"], signal);
         if (page.ok) {
-            const tags = (await page.text()).match(/<meta\b[^>]+>/gi) ?? [];
+            const tags = (await readBody(page)).toString("utf8").match(/<meta\b[^>]+>/gi) ?? [];
             const image = tags.find(tag => /property=["']og:image["']/i.test(tag) && /\.gif\b/i.test(tag));
             src = image?.match(/content=["']([^"']+)["']/i)?.[1].replaceAll("&amp;", "&");
         }
     }
-    if (!src || !/^https:\/\/static[12]?\.klipy\.com\//i.test(src)) throw new Error("GIF Klipy indisponible.");
-    return imageData(await fetch(src, options));
+    if (typeof src !== "string") throw new Error("GIF Klipy indisponible.");
+    return imageData(await request(src, klipyMediaHosts, signal));
 }
