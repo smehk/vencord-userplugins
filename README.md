@@ -132,9 +132,9 @@ Ouvre, depuis le menu d’un utilisateur, une fiche avec ses messages, mentions,
 3. Dans Vencord Manager, applique Vencord à ton édition de Discord.
 4. Dans Discord, ouvre **Paramètres → Vencord → Plugins**, puis active les plugins que tu veux utiliser.
 
-Tu peux relancer le fichier à tout moment. Il remplace seulement les versions plus anciennes et garde une sauvegarde dans `userplugins-backup`. Si un plugin n’a pas de numéro de version, il te demande avant de le remplacer. Il ne modifie pas les plugins désactivés dans Vencord Manager.
+Tu peux relancer le fichier à tout moment. Il remplace seulement les versions plus anciennes et garde une sauvegarde hors de Vencord, dans `%LOCALAPPDATA%\VencordUserplugins\sauvegardes`. Si un plugin n’a pas de numéro de version, il te demande avant de le remplacer. Il ne modifie pas les plugins désactivés dans Vencord Manager.
 
-Le fichier n’est pas signé, donc Windows ou ton navigateur peut afficher un avertissement. Tu peux [lire son code](Installer-les-plugins.cmd) avant de le lancer.
+Le fichier n’est pas signé, donc Windows ou ton navigateur peut afficher un avertissement. Tu peux [lire son code](Installer-les-plugins.cmd) avant de le lancer. Si l’accès contrôlé aux dossiers de Windows bloque PowerShell, le fichier ne modifie rien et t’explique quoi faire.
 
 ### Installation manuelle
 
