@@ -11,8 +11,8 @@ Dix plugins à installer dans une copie de Vencord compilée depuis les sources.
 | [JoinSound](JoinSound/) | JoinSound | Joue automatiquement le son chargé dans la cassette de Voicemeeter dès que tu rejoins un salon vocal Discord. Nécessite Windows, Discord Desktop et Voicemeeter. Charge un fichier dans la cassette et active la sortie qui alimente le micro Discord, par exemple B1. |
 | [FollowUser](FollowUser/) | FollowUser | Suit les changements de salon vocal d’une personne choisie via son menu. Le cœur de la barre du haut arrête le suivi. Les droits Discord continuent de s’appliquer. |
 | [NotifyUserChanges](NotifyUserChanges/) | NotifyUserChanges | Suit les changements de présence, de profil, de pseudo, de vocal et d’activité des personnes sélectionnées. Inclut l’historique local, les styles et le composant de notifications animées. |
-| [StreamPopout](StreamPopout/) | StreamPopout | Ouvre chaque partage d’écran dans sa propre fenêtre redimensionnable. Plusieurs fenêtres peuvent rester ouvertes. |
-| [StreamZoom](StreamZoom/) | StreamZoom | Étend le zoom des partages d’écran à tout le lecteur, bandes noires comprises. |
+| [StreamPopout](StreamPopout/) | StreamPopout | Ouvre chaque partage d’écran ou caméra active dans sa propre fenêtre redimensionnable. Plusieurs fenêtres peuvent rester ouvertes. Pour une caméra, le bouton rouge ferme la fenêtre et la ramène dans l’appel sans la couper. La fenêtre se ferme automatiquement si la caméra est désactivée. |
+| [StreamZoom](StreamZoom/) | StreamZoom | Étend le zoom des partages d’écran et des caméras actives à tout le lecteur, bandes noires comprises. Zoome avec la molette, puis fais glisser l’image pour la déplacer. À 1×, le cadrage reste normal. |
 | [SpeakingColors](SpeakingColors/) | SpeakingColors | Personnalise les anneaux de parole et leur halo, avec une couleur commune et des exceptions par personne. Chaque emplacement est réglable séparément, y compris la photo de profil en bas à gauche. Le menu utilisateur donne accès au sélecteur de couleur et aux paramètres. Aucune dépendance supplémentaire. |
 
 ## Installation et activation

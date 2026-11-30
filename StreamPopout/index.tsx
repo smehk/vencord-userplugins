@@ -15,7 +15,6 @@ import { ParticipantType } from "@vencord/discord-types/enums";
 import { findByCodeLazy } from "@webpack";
 import { ChannelRTCStore, FluxDispatcher, PopoutActions, PopoutWindowStore, SelectedChannelStore, showToast, Tooltip, UserStore, useStateFromStores } from "@webpack/common";
 
-
 interface TileProps {
     channel: { id: string; };
     participantId: string;
@@ -27,18 +26,17 @@ interface TileProps {
     popoutType?: string;
 }
 
-const launchLabel = "Ouvrir ce stream dans un lecteur réduit";
-const players = new Map<string, { channelId: string; opening: boolean; }>();
+const players = new Map<string, { channelId: string; participantId: string; camera: boolean; opening: boolean; }>();
 const stopWatching = findByCodeLazy('type:"STREAM_CLOSE"', "canShowFeedback:");
 const stopSharing = findByCodeLazy('type:"STREAM_STOP",streamKey:', "appContext:");
 const windowKey = (channelId: string, streamKey: string) => `DISCORD_CALL_TILE_POPOUT_${channelId}_${streamKey}`;
 const stopPropagation = (event: { stopPropagation(): void; }) => event.stopPropagation();
 
-async function openPlayer({ channel, participantId }: TileProps) {
+async function openPlayer({ channel, participantId, participantType }: TileProps) {
     if (SelectedChannelStore.getVoiceChannelId() !== channel.id) return;
     const key = windowKey(channel.id, participantId);
     if (players.get(key)?.opening) return;
-    const player = { channelId: channel.id, opening: true };
+    const player = { channelId: channel.id, participantId, camera: participantType === ParticipantType.USER, opening: true };
     players.set(key, player);
     try {
         // Discord focuses an existing window when it receives the same key.
@@ -52,6 +50,7 @@ async function openPlayer({ channel, participantId }: TileProps) {
             await FluxDispatcher.dispatch({ type: "CHANNEL_RTC_POPOUT_PARTICIPANT", channelId: channel.id, participantId });
         player.opening = false;
         pruneClosedWindows();
+        pruneInactiveCameras();
     } catch {
         if (players.get(key) === player) {
             closePlayer(key);
@@ -66,6 +65,10 @@ function closePlayer(key: string) {
 
 function stopPlayer(tile: TileProps, ownerId: string) {
     const { participantId: streamKey, channel } = tile;
+    if (tile.participantType === ParticipantType.USER) {
+        closePlayer(windowKey(channel.id, streamKey));
+        return;
+    }
     try {
         if (ownerId === UserStore.getCurrentUser()?.id) stopSharing(streamKey, false);
         else stopWatching(streamKey, false);
@@ -82,6 +85,17 @@ function pruneClosedWindows() {
     }
 }
 
+function pruneInactiveCameras() {
+    for (const [key, player] of players) {
+        if (!player.camera || player.opening) continue;
+        const participant = ChannelRTCStore.getParticipant(player.channelId, player.participantId);
+        if (participant?.type === ParticipantType.USER && participant.voiceState?.selfVideo) continue;
+        FluxDispatcher.wait(() => {
+            if (players.get(key) === player) closePlayer(key);
+        });
+    }
+}
+
 function closeStream({ streamKey }: { streamKey?: string; }) {
     if (!streamKey) return;
     FluxDispatcher.wait(() => {
@@ -94,6 +108,9 @@ function closeStream({ streamKey }: { streamKey?: string; }) {
 const LaunchButton = ErrorBoundary.wrap(({ tile }: { tile: TileProps; }) => {
     const { enabled } = useSettings(["plugins.StreamPopout.enabled"]).plugins.StreamPopout;
     if (!enabled) return null;
+    const launchLabel = tile.participantType === ParticipantType.USER
+        ? "Ouvrir cette caméra dans un lecteur réduit"
+        : "Ouvrir ce stream dans un lecteur réduit";
     return <Tooltip text={launchLabel}>
         {props => <button
             {...props}
@@ -113,13 +130,14 @@ const LaunchButton = ErrorBoundary.wrap(({ tile }: { tile: TileProps; }) => {
     </Tooltip>;
 }, { noop: true });
 
-const PlayerControls = ErrorBoundary.wrap(({ tile, stream }: { tile: TileProps; stream: Stream; }) => {
-    const { ownerId } = stream;
+const PlayerControls = ErrorBoundary.wrap(({ tile }: { tile: TileProps; }) => {
+    const camera = tile.participantType === ParticipantType.USER;
+    const ownerId = tile.stream?.ownerId ?? tile.participantId;
     const name = useStateFromStores([UserStore], () => {
         const user = UserStore.getUser(ownerId);
-        return user?.globalName || user?.username || "Partage d’écran";
-    }, [ownerId]);
-    const stopLabel = ownerId === UserStore.getCurrentUser()?.id ? "Arrêter mon partage d’écran" : "Arrêter de regarder le stream";
+        return user?.globalName || user?.username || (camera ? "Caméra" : "Partage d’écran");
+    }, [ownerId, camera]);
+    const stopLabel = camera ? "Fermer le lecteur de la caméra" : ownerId === UserStore.getCurrentUser()?.id ? "Arrêter mon partage d’écran" : "Arrêter de regarder le stream";
 
     return <div className="vc-stream-popout-controls" data-hovered={tile.isHovered}>
         <span className="vc-stream-popout-name">{name}</span>
@@ -148,7 +166,7 @@ const PlayerControls = ErrorBoundary.wrap(({ tile, stream }: { tile: TileProps; 
 
 export default definePlugin({
     name: "StreamPopout",
-    description: "Ouvre les partages d’écran dans des lecteurs indépendants.",
+    description: "Ouvre les partages d’écran et les caméras dans des lecteurs indépendants.",
     authors: [{ name: "0fau", id: 0n }],
     restartNeeded: true,
     patches: [{
@@ -168,23 +186,26 @@ export default definePlugin({
     }],
 
     renderButton(tile: TileProps) {
-        if (tile.popoutType !== "CALL_TILE" && tile.inCall && tile.hasVideo && tile.participantType === ParticipantType.STREAM)
+        if (tile.popoutType !== "CALL_TILE" && tile.inCall && tile.hasVideo
+            && (tile.participantType === ParticipantType.STREAM || tile.participantType === ParticipantType.USER))
             return <LaunchButton tile={tile} />;
         return null;
     },
 
     renderPlayer(tile: TileProps) {
-        if (tile.popoutType === "CALL_TILE" && tile.stream && players.has(windowKey(tile.channel.id, tile.participantId)))
-            return <PlayerControls tile={tile} stream={tile.stream} />;
+        if (tile.popoutType === "CALL_TILE" && players.has(windowKey(tile.channel.id, tile.participantId)))
+            return <PlayerControls tile={tile} />;
         return null;
     },
 
     start() {
         PopoutWindowStore.addChangeListener(pruneClosedWindows);
+        ChannelRTCStore.addChangeListener(pruneInactiveCameras);
     },
 
     stop() {
         PopoutWindowStore.removeChangeListener(pruneClosedWindows);
+        ChannelRTCStore.removeChangeListener(pruneInactiveCameras);
         for (const key of players.keys()) closePlayer(key);
     },
 
