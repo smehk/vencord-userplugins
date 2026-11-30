@@ -8,8 +8,18 @@ import "./style.css";
 
 import { migratePluginSettings } from "@api/Settings";
 import definePlugin from "@utils/types";
-import { useLayoutEffect, useState } from "@webpack/common";
+import { React, useLayoutEffect, useState } from "@webpack/common";
+import type { ComponentType, Context, Key } from "react";
 
+type VideoProps = Record<string, unknown>;
+type VideoComponent = ComponentType<VideoProps>;
+
+let cameraRenderer: { Video: VideoComponent; context: Context<{ enabled: boolean; }>; } | undefined;
+
+function CameraVideo({ renderer, native, videoProps }: { renderer: NonNullable<typeof cameraRenderer>; native: VideoComponent; videoProps: VideoProps; }) {
+    const { enabled } = React.useContext(renderer.context);
+    return React.createElement(enabled ? renderer.Video : native, videoProps);
+}
 
 interface Point {
     x: number;
@@ -139,11 +149,35 @@ migratePluginSettings("StreamZoom", "StreamZoomFill");
 
 export default definePlugin({
     name: "StreamZoom",
-    description: "Étend le zoom des partages d’écran à tout le lecteur, bandes noires comprises.",
+    description: "Étend le zoom des partages d’écran et des caméras à tout le lecteur, bandes noires comprises.",
     authors: [{ name: "0fau", id: 0n }],
     restartNeeded: true,
 
     patches: [
+        {
+            find: /enableZoom:\i,children:/,
+            all: true,
+            replacement: {
+                match: /(\i=)(\i)\.type===(\i)\.lp\.STREAM&&(\i)(;return\(0,\i\.jsx\)\()/,
+                replace: "$1$4&&($2.type===$3.lp.STREAM||$2.type===$3.lp.USER&&$2.streamId!=null)$5",
+            },
+        },
+        {
+            find: '"zoom-controls"',
+            all: true,
+            replacement: {
+                match: /((\i)&&(\i)===(\i)\.lp\.STREAM&&\([^;]{1,520}?,)(\i\.push\(\(0,\i\.jsx\)\(\i\.A,\{streamId:\i,paused:\i\},"zoom-controls"\)\))(\)),/,
+                replace: "$1$5$6,$2&&$3===$4.lp.USER&&$5,",
+            },
+        },
+        {
+            find: /videoSpinnerContext:[^{}]{1,125}\.SELF_VIDEO:\i\.\i\.REMOTE_VIDEO/,
+            all: true,
+            replacement: {
+                match: /\(0,\i\.jsx\)\((\i\.A),(\{onResize:\i,wrapperClassName:[^{}]{1,130},className:\i\.\i,mirror:\i,streamId:\i,videoComponent:\i,fit:\i,videoSpinnerContext:[^{}]{1,125},paused:\i,userId:\i\.id\}),(\i)\)/,
+                replace: "$self.renderCameraVideo($1,$2,$3)",
+            },
+        },
         {
             find: "clampPanOffset:()=>",
             replacement: {
@@ -153,10 +187,17 @@ export default definePlugin({
         },
         {
             find: '"--custom-zoom-scale"',
-            replacement: {
-                match: /(\{ref:(\i),className:\i\(\)\(\i\.\i,\i,\{\[\i\.\i\]:(\i&&\i),\[\i\.\i\]:\i\}\)),onMouseDown:/,
-                replace: "$1,...$self.viewportProps($3),onMouseDown:",
-            },
+            group: true,
+            replacement: [
+                {
+                    match: /(let \i=)(\i\.memo\(function\(\i\)\{let\{\.\.\.\i\}=\i,\{streamId:\i,onResize:\i,wrapperClassName:\i\}=[\s\S]{1,420}?clampPanOffset:\i\}=\i\.useContext\((\i\.\i)\)[\s\S]{1,7000}?wrapperClassName:void 0\}\)\}\)\}\)\}\))(?=;var)/,
+                    replace: "$1$self.registerCameraRenderer($2,$3)",
+                },
+                {
+                    match: /(\{ref:(\i),className:\i\(\)\(\i\.\i,\i,\{\[\i\.\i\]:(\i&&\i),\[\i\.\i\]:\i\}\)),onMouseDown:/,
+                    replace: "$1,...$self.viewportProps($3),onMouseDown:",
+                },
+            ],
         },
         {
             find: '"--custom-zoom-minimap-width"',
@@ -181,6 +222,16 @@ export default definePlugin({
             ],
         },
     ],
+
+    registerCameraRenderer(Video: VideoComponent, context: Context<{ enabled: boolean; }>) {
+        cameraRenderer = { Video, context };
+        return Video;
+    },
+
+    renderCameraVideo(native: VideoComponent, videoProps: VideoProps, key: Key | null) {
+        if (!cameraRenderer) return React.createElement(native, { ...videoProps, key });
+        return React.createElement(CameraVideo, { renderer: cameraRenderer, native, videoProps, key });
+    },
 
     useViewportVersion,
     clampPan,
