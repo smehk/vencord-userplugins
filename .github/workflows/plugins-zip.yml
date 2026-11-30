@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - "*.md"
       - ".github/readme/**"
+      - ".github/installer/**"
+      - ".github/workflows/app.yml"
   workflow_dispatch:
 
 permissions: {}
