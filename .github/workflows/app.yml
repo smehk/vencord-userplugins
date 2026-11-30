@@ -1,0 +1,37 @@
+name: Application
+
+# Seulement quand son code change : chaque nouveau fichier peut faire réapparaître les alertes de Windows.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/installer/**"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: app
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # Pour remplacer l'application dans la release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compiler l'application
+        shell: pwsh
+        run: ./.github/installer/Build.ps1 -OutputPath "$env:RUNNER_TEMP/Plugins-Vencord.exe"
+
+      - name: Publier l'application
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload plugins "$env:RUNNER_TEMP/Plugins-Vencord.exe" --clobber
