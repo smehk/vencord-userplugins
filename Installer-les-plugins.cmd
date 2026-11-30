@@ -3,6 +3,8 @@ setlocal
 title Plugins Vencord
 rem Installe ou met a jour les plugins de github.com/smehk/vencord-userplugins dans Vencord.
 set "PLUGINS_INSTALLER=%~f0"
+rem Sans cela, les modules de PowerShell 7 empechent Windows PowerShell de trouver ses commandes.
+set "PSModulePath="
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "$code = [IO.File]::ReadAllText($env:PLUGINS_INSTALLER, [Text.Encoding]::UTF8); & ([ScriptBlock]::Create($code.Substring($code.LastIndexOf('# --- PowerShell ---'))))"
 set "RESULT=%ERRORLEVEL%"
 echo.
@@ -197,8 +199,14 @@ try {
     if ($install.Count) { Write-Host "`n$(T 'Téléchargement...' 'Downloading...')" }
     foreach ($plugin in $install) {
         $zip = [IO.Path]::Combine($staging, $plugin.Name + '.zip')
-        Get-Download "$($plugin.Name).zip" $zip
-        if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $plugin.Hash) {
+        # GitHub peut encore renvoyer l'ancien ZIP après une publication.
+        $verified = $false
+        for ($try = 1; $try -le 3 -and -not $verified; $try++) {
+            if ($try -gt 1) { Start-Sleep -Seconds 5 }
+            Get-Download "$($plugin.Name).zip" $zip
+            $verified = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq $plugin.Hash
+        }
+        if (-not $verified) {
             throw (T "$($plugin.Name) : le téléchargement est incomplet ou vient de changer. Réessaie dans quelques minutes." `
                 "$($plugin.Name): the download is incomplete or has just changed. Try again in a few minutes.")
         }

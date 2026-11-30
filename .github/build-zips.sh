@@ -6,6 +6,9 @@ out=$1
 repo=smehk/vencord-userplugins
 mkdir -p "$out"
 
+# Les dates d'un ZIP dépendent du fuseau horaire.
+export TZ=UTC
+
 # Le numéro de version est le nombre de commits du dossier : il faut tout l'historique.
 if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
     echo "L'historique Git est incomplet." >&2
@@ -32,7 +35,9 @@ for dir in */; do
     [[ -f "$name/LICENSE" ]] || license=(--add-file=LICENSE)
 
     version=$(git rev-list --count HEAD -- "$name")
-    git archive --format=zip "${license[@]}" \
+    # Avec une date fixe, le ZIP d'un plugin inchangé reste identique d'une publication à l'autre.
+    date=$(git log -1 --format=%cI -- "$name")
+    git archive --format=zip --mtime="$date" "${license[@]}" \
         --add-virtual-file="version.json:{\"source\":\"$repo/$name\",\"version\":$version}" \
         --output="$out/$name.zip" "HEAD:$name"
 
