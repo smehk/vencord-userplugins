@@ -15,6 +15,8 @@ import { ParticipantType } from "@vencord/discord-types/enums";
 import { findByCodeLazy } from "@webpack";
 import { ChannelRTCStore, FluxDispatcher, PopoutActions, PopoutWindowStore, SelectedChannelStore, showToast, Tooltip, UserStore, useStateFromStores } from "@webpack/common";
 
+import { startUpdater, stopUpdater } from "./updater";
+
 interface TileProps {
     channel: { id: string; };
     participantId: string;
@@ -199,11 +201,13 @@ export default definePlugin({
     },
 
     start() {
+        startUpdater("StreamPopout", "StreamPopout");
         PopoutWindowStore.addChangeListener(pruneClosedWindows);
         ChannelRTCStore.addChangeListener(pruneInactiveCameras);
     },
 
     stop() {
+        stopUpdater();
         PopoutWindowStore.removeChangeListener(pruneClosedWindows);
         ChannelRTCStore.removeChangeListener(pruneInactiveCameras);
         for (const key of players.keys()) closePlayer(key);

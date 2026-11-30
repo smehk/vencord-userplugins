@@ -23,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # Les numéros de version viennent de l'historique
           persist-credentials: false
 
       - name: Créer les ZIP
@@ -39,3 +40,5 @@ jobs:
             --title "Plugins" \
             --notes "Un ZIP par plugin, mis à jour automatiquement. Les archives « Source code » ajoutées par GitHub ne sont pas mises à jour."
           gh release upload plugins "$RUNNER_TEMP"/zips/*.zip --clobber
+          # En dernier : les mises à jour ne sont annoncées qu'une fois les ZIP en ligne.
+          gh release upload plugins "$RUNNER_TEMP/zips/updates.json" --clobber

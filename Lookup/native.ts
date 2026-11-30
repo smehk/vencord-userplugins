@@ -6,6 +6,8 @@
 
 import { dialog, type IpcMainInvokeEvent } from "electron";
 
+export * from "./updaterNative";
+
 type RecordData = Record<string, unknown>;
 type Section = "Messages" | "Mentions" | "Vocal" | "Médias" | "Streams" | "Identité" | "Historiques";
 type MediaService = "klipy" | "tenor" | "giphy";

@@ -136,6 +136,12 @@ Sur Windows, [Vencord Manager](https://github.com/smehk/vencord-manager-download
 4. Dans l’installateur, sélectionne l’édition de Discord visée et applique Vencord. Redémarre Discord, ouvre **Paramètres → Vencord → Plugins**, puis active le plugin avec le nom indiqué dans la liste.
 5. Après une modification des sources, recompile avec `pnpm build` et redémarre Discord. Consulte le [guide officiel des plugins personnalisés](https://docs.vencord.dev/installing/custom-plugins/) pour les détails.
 
+## Mises à jour
+
+Les plugins installés depuis un ZIP vérifient les mises à jour sur GitHub au démarrage, puis toutes les heures. Quand une nouvelle version est disponible, une notification apparaît dans Discord. Clique dessus pour l’installer et recompiler Vencord, puis clique sur la notification suivante pour redémarrer Discord.
+
+La mise à jour remplace les fichiers du plugin, y compris tes modifications. La version précédente reste dans le dossier `userplugins-backup` de Vencord. Si ton ZIP ne contient pas de fichier `version.json`, télécharge et installe une fois la nouvelle version à la main.
+
 ## Compatibilité et licence
 
 Les modules internes de Discord peuvent évoluer. Les plugins avec un module natif nécessitent le client de bureau compatible.

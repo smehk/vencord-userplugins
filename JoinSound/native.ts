@@ -10,6 +10,8 @@ import { promisify } from "node:util";
 
 import type { IpcMainInvokeEvent } from "electron";
 
+export * from "./updaterNative";
+
 const run = promisify(execFile);
 
 // Only the fixed replay command is exposed to Discord.

@@ -12,6 +12,8 @@ import { ApplicationStream, User } from "@vencord/discord-types";
 import { findByCodeLazy, findByPropsLazy } from "@webpack";
 import { ApplicationStreamingStore, Menu, UserStore, VoiceStateStore } from "@webpack/common";
 
+import { startUpdater, stopUpdater } from "./updater";
+
 const watch = findByCodeLazy('type:"STREAM_WATCH"', ".selectParticipant(");
 const closeStream = findByCodeLazy('type:"STREAM_CLOSE"', "canShowFeedback:");
 const audio = findByPropsLazy("setLocalVolume", "setSpatialAudioOverrides");
@@ -124,11 +126,13 @@ export default definePlugin({
     settings,
     contextMenus: { "user-context": menu },
     start() {
+        startUpdater("AutoWatch", "AutoWatch");
         VoiceStateStore.addChangeListener(scheduleCheck);
         ApplicationStreamingStore.addChangeListener(scheduleCheck);
         scheduleCheck();
     },
     stop() {
+        stopUpdater();
         VoiceStateStore.removeChangeListener(scheduleCheck);
         ApplicationStreamingStore.removeChangeListener(scheduleCheck);
         generation++;

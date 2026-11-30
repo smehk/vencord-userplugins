@@ -1,18 +1,44 @@
 #!/usr/bin/env bash
-# Crée un ZIP par plugin à partir du dernier commit : build-zips.sh <dossier de sortie>
+# Crée un ZIP par plugin et updates.json à partir du dernier commit : build-zips.sh <dossier de sortie>
 set -euo pipefail
 
 out=$1
+repo=smehk/vencord-userplugins
 mkdir -p "$out"
 
+# Le numéro de version est le nombre de commits du dossier : il faut tout l'historique.
+if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+    echo "L'historique Git est incomplet." >&2
+    exit 1
+fi
+
+first=
+manifest=
 for dir in */; do
     name=${dir%/}
     [[ -f "$name/index.ts" || -f "$name/index.tsx" ]] || continue
+
+    # Tous les plugins doivent avoir la même copie du système de mise à jour.
+    first=${first:-$name}
+    for file in updater.ts updaterNative.ts; do
+        if ! cmp -s "$first/$file" "$name/$file"; then
+            echo "$name/$file manque ou diffère de $first/$file." >&2
+            exit 1
+        fi
+    done
 
     # La licence accompagne chaque plugin, sauf s'il a déjà la sienne.
     license=()
     [[ -f "$name/LICENSE" ]] || license=(--add-file=LICENSE)
 
-    git archive --format=zip "${license[@]}" --output="$out/$name.zip" "HEAD:$name"
-    echo "$name.zip"
+    version=$(git rev-list --count HEAD -- "$name")
+    git archive --format=zip "${license[@]}" \
+        --add-virtual-file="version.json:{\"source\":\"$repo/$name\",\"version\":$version}" \
+        --output="$out/$name.zip" "HEAD:$name"
+
+    hash=$(sha256sum "$out/$name.zip" | cut -d " " -f 1)
+    manifest+="${manifest:+,}\"$name\":{\"version\":$version,\"sha256\":\"$hash\"}"
+    echo "$name.zip (version $version)"
 done
+
+echo "{$manifest}" > "$out/updates.json"
