@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236" role="img" aria-labelledby="title desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+  <title id="title">UserLookup</title>
+  <desc id="desc">Une fiche de profil avec ses rubriques.</desc>
+  <rect width="360" height="236" rx="16" fill="#17181c"/>
+  <g transform="translate(180 0)"><rect x="-112" y="28" width="224" height="180" rx="12" fill="#2c2f37" /><circle cx="-68" cy="74" r="24" fill="#5b606e"/><circle cx="-68" cy="68.7" r="7.2" fill="#f4f4f5"/><path d="M-80.5 88.4a12.5 10.1 0 0 1 25.0 0Z" fill="#f4f4f5"/><rect x="-30" y="60" width="116" height="10" rx="5" fill="#b4b8c3" /><rect x="-30" y="82" width="76" height="10" rx="5" fill="#434752" /><rect x="-92" y="116" width="56" height="20" rx="6" fill="#b4b8c3" /><rect x="-28" y="116" width="56" height="20" rx="6" fill="#434752" /><rect x="36" y="116" width="56" height="20" rx="6" fill="#434752" /><rect x="-92" y="154" width="184" height="10" rx="5" fill="#434752" /><rect x="-92" y="178" width="128" height="10" rx="5" fill="#434752" /></g>
+</svg>
