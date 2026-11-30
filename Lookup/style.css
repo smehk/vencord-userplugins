@@ -14,7 +14,6 @@
 @media (max-width: 600px) { .vc-brix article time { margin-inline-start: 0; } }
 
 .vc-brix summary { cursor: pointer; padding: 10px 4px; font-weight: 600; }
-.vc-brix details > a { display: inline-block; margin: 6px 0 12px; }
 .vc-brix details article + article { margin-top: 6px; }
 
 .vc-brix article, .vc-brix article *, .vc-brix-heading { user-select: text; }
@@ -81,3 +80,23 @@
 .vc-lookup-native-video :has([id^="message-accessories-"]) { display: contents; }
 .vc-lookup-native-video :has([id^="message-accessories-"]) > :not([id^="message-accessories-"]):not(:has([id^="message-accessories-"])) { display: none; }
 .vc-lookup-native-video [id^="message-accessories-"] { margin: 0; padding: 0; min-width: 0; max-width: 100%; }
+
+.vc-lookup-consents { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 14px; font-size: .8rem; color: var(--text-muted); }
+.vc-brix .vc-lookup-consents button.vc-lookup-context { margin: 0; }
+
+.vc-brix nav button:disabled { opacity: .5; cursor: not-allowed; }
+.vc-lookup-notice { box-sizing: border-box; padding: 20px 24px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--background-mod-subtle); line-height: 1.5; }
+.vc-lookup-notice h3 { margin: 0; color: var(--text-strong, var(--text-normal)); font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.vc-lookup-notice p { max-width: 68ch; margin: 6px 0 0; }
+.vc-lookup-notice dl { margin: 18px 0 0; border-block: 1px solid var(--border-subtle); }
+.vc-lookup-notice dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 10px 0; }
+.vc-lookup-notice dl > div + div { border-top: 1px solid var(--border-subtle); }
+.vc-lookup-notice dt { color: var(--text-muted); }
+.vc-lookup-notice dd { margin: 0; font-weight: 500; }
+.vc-lookup-notice .vc-lookup-notice-note { margin-top: 14px; color: var(--text-muted); font-size: .85rem; }
+.vc-lookup-notice-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.vc-lookup-hint { margin: 0; padding: 32px 16px; color: var(--text-muted); text-align: center; }
+@media (max-width: 600px) {
+    .vc-lookup-notice { padding: 16px; }
+    .vc-lookup-notice dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
