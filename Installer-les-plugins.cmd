@@ -59,8 +59,50 @@ function Expand-Plugin([string]$zip, [string]$folder, $plugin) {
     }
 }
 
+function Copy-Folder([string]$from, [string]$to) {
+    [void][IO.Directory]::CreateDirectory($to)
+    foreach ($file in [IO.Directory]::GetFiles($from)) { [IO.File]::Copy($file, [IO.Path]::Combine($to, [IO.Path]::GetFileName($file))) }
+    foreach ($folder in [IO.Directory]::GetDirectories($from)) { Copy-Folder $folder ([IO.Path]::Combine($to, [IO.Path]::GetFileName($folder))) }
+}
+
+function Get-BlockedMessage([string]$folder) {
+    $protected = $false
+    try { $protected = (Get-MpPreference -ErrorAction Stop).EnableControlledFolderAccess -eq 1 } catch { }
+    if (-not $protected) {
+        return (T "Impossible d'écrire dans « $folder ». Vérifie que tu as le droit de modifier ce dossier. Aucun plugin n'a été modifié." `
+            "Cannot write to `"$folder`". Check that you are allowed to change this folder. No plugin was changed.")
+    }
+    return (T @"
+Impossible d'écrire dans « $folder ».
+L'accès contrôlé aux dossiers de Windows est activé et bloque probablement PowerShell. Aucun plugin n'a été modifié.
+
+Tu as deux possibilités :
+  1. Sans autoriser PowerShell : télécharge les ZIP que tu veux, extrais chacun dans un dossier du même nom,
+     puis glisse ces dossiers dans l'onglet Plugins de Vencord Manager. Il n'accepte que les plugins absents.
+  2. Avec cet installateur : Sécurité Windows > Protection contre les virus et menaces >
+     Gérer la protection contre les ransomwares > Autoriser une application via un dispositif d'accès contrôlé
+     aux dossiers > Ajouter une application autorisée > Applications récemment bloquées > powershell.exe.
+     Relance ce fichier, puis retire PowerShell de la liste : tant qu'il y est, tous les scripts PowerShell
+     peuvent modifier tes dossiers protégés.
+"@ @"
+Cannot write to "$folder".
+Windows controlled folder access is turned on and is probably blocking PowerShell. No plugin was changed.
+
+You have two options:
+  1. Without allowing PowerShell: download the ZIP files you want, extract each one into a folder with the same
+     name, then drag these folders into the Plugins tab of Vencord Manager. It only accepts missing plugins.
+  2. With this installer: Windows Security > Virus & threat protection > Manage ransomware protection >
+     Allow an app through Controlled folder access > Add an allowed app > Recently blocked apps > powershell.exe.
+     Run this file again, then remove PowerShell from the list: while it is there, every PowerShell script
+     can change your protected folders.
+"@)
+}
+
 $lock = $null
 $staging = $null
+$swap = $null
+$data = $null
+$backups = $null
 $exitCode = 0
 try {
     # Même dossier que Vencord Manager : 3e ligne de ses préférences, sinon Documents\Vencord.
@@ -92,10 +134,19 @@ try {
     }
 
     $plugins = [IO.Path]::Combine($vencord, 'src', 'userplugins')
-    # Hors de src, car Vencord chargerait aussi les sauvegardes.
-    $backups = [IO.Path]::Combine($vencord, 'userplugins-backup')
-    $staging = [IO.Path]::Combine($backups, '.new-' + [Guid]::NewGuid().ToString('N'))
-    [void][IO.Directory]::CreateDirectory($plugins)
+    # Les téléchargements et les sauvegardes restent hors de Vencord.
+    $data = [IO.Path]::Combine($env:LOCALAPPDATA, 'VencordUserplugins')
+    $backups = [IO.Path]::Combine($data, 'sauvegardes')
+    $id = [Guid]::NewGuid().ToString('N')
+    # Sur le même disque que userplugins, pour remplacer un plugin d'un seul coup. Supprimé à la fin.
+    $swap = [IO.Path]::Combine($vencord, 'src', ".plugins-import-$id")
+    try {
+        [void][IO.Directory]::CreateDirectory($plugins)
+        [void][IO.Directory]::CreateDirectory($swap)
+    } catch {
+        throw (Get-BlockedMessage $plugins)
+    }
+    $staging = [IO.Path]::Combine($data, "telechargement-$id")
     [void][IO.Directory]::CreateDirectory($staging)
 
     Write-Host (T 'Recherche des dernières versions...' 'Checking for the latest versions...')
@@ -158,12 +209,24 @@ try {
     foreach ($plugin in $install) {
         $target = [IO.Path]::Combine($plugins, $plugin.Name)
         $backup = [IO.Path]::Combine($backups, "$($plugin.Name)-$stamp")
+        $new = [IO.Path]::Combine($swap, $plugin.Name)
+        $old = [IO.Path]::Combine($swap, "$($plugin.Name).old")
         $replace = [IO.Directory]::Exists($target)
-        if ($replace) { [IO.Directory]::Move($target, $backup) }
+        Copy-Folder ([IO.Path]::Combine($staging, $plugin.Name)) $new
+        if ($replace) {
+            try {
+                Copy-Folder $target $backup
+                [IO.Directory]::Move($target, $old)
+            } catch {
+                # Le plugin n'a pas changé : cette sauvegarde est inutile.
+                try { [IO.Directory]::Delete($backup, $true) } catch { }
+                throw
+            }
+        }
         try {
-            [IO.Directory]::Move([IO.Path]::Combine($staging, $plugin.Name), $target)
+            [IO.Directory]::Move($new, $target)
         } catch {
-            if ($replace) { [IO.Directory]::Move($backup, $target) }
+            if ($replace) { [IO.Directory]::Move($old, $target) }
             throw
         }
         Write-Host "  $($plugin.Name) : OK"
@@ -171,6 +234,7 @@ try {
 
     Write-Host ''
     if ($install.Count) {
+        if ([IO.Directory]::Exists($backups)) { Write-Host (T "Sauvegardes : $backups" "Backups: $backups") }
         Write-Host -ForegroundColor Green (T "Terminé. Ouvre Vencord Manager et clique sur « Appliquer »." 'Done. Open Vencord Manager and click "Apply".')
         Write-Host (T 'Active ensuite les plugins dans Discord : Paramètres > Vencord > Plugins.' `
             'Then enable the plugins in Discord: Settings > Vencord > Plugins.')
@@ -183,16 +247,20 @@ try {
     Write-Host ''
     Write-Host -ForegroundColor Red "$(T 'Erreur' 'Error') : $($reason.Message)"
     if ($reason -is [IO.IOException] -or $reason -is [UnauthorizedAccessException]) {
-        Write-Host (T "Si l'accès est refusé, l'accès contrôlé aux dossiers de Windows bloque peut-être PowerShell. Un fichier ouvert dans une autre application peut aussi bloquer l'installation." `
-            'If access is denied, Windows controlled folder access may be blocking PowerShell. A file open in another app can also block the installation.')
+        Write-Host (T "Un fichier est peut-être ouvert dans une autre application, ou Windows a refusé l'accès. Ferme les fichiers ouverts, puis relance ce fichier." `
+            'A file may be open in another app, or Windows may have denied access. Close any open files, then run this file again.')
     }
 } finally {
-    if ($staging -and [IO.Directory]::Exists($staging)) {
-        try { [IO.Directory]::Delete($staging, $true) } catch { }
+    foreach ($folder in $swap, $staging) {
+        if ($folder -and [IO.Directory]::Exists($folder)) {
+            try { [IO.Directory]::Delete($folder, $true) } catch { }
+        }
     }
-    # Pas de dossier de sauvegarde vide.
-    if ($staging -and [IO.Directory]::Exists($backups)) {
-        try { [IO.Directory]::Delete($backups) } catch { }
+    # Sans sauvegarde, aucun dossier vide ne reste : Delete refuse un dossier qui contient des fichiers.
+    foreach ($folder in $backups, $data) {
+        if ($folder -and [IO.Directory]::Exists($folder)) {
+            try { [IO.Directory]::Delete($folder) } catch { }
+        }
     }
     if ($lock) { $lock.Dispose() }
 }

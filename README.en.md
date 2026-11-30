@@ -132,9 +132,9 @@ Opens a record from a user’s menu with their messages, mentions, voice session
 3. In Vencord Manager, apply Vencord to your Discord edition.
 4. In Discord, open **Settings → Vencord → Plugins**, then enable the plugins you want to use.
 
-You can run the file again at any time. It only replaces older versions and keeps a backup in `userplugins-backup`. If a plugin has no version number, it asks before replacing it. It leaves plugins disabled in Vencord Manager unchanged.
+You can run the file again at any time. It only replaces older versions and keeps a backup outside Vencord, in `%LOCALAPPDATA%\VencordUserplugins\sauvegardes`. If a plugin has no version number, it asks before replacing it. It leaves plugins disabled in Vencord Manager unchanged.
 
-The file is not signed, so Windows or your browser may show a warning. You can [read its code](Installer-les-plugins.cmd) before running it.
+The file is not signed, so Windows or your browser may show a warning. You can [read its code](Installer-les-plugins.cmd) before running it. If Windows controlled folder access blocks PowerShell, the file changes nothing and explains what to do.
 
 ### Manual installation
 
