@@ -13,6 +13,6 @@ for dir in */; do
     license=()
     [[ -f "$name/LICENSE" ]] || license=(--add-file=LICENSE)
 
-    git archive --format=zip --prefix="$name/" "${license[@]}" --output="$out/$name.zip" "HEAD:$name"
+    git archive --format=zip "${license[@]}" --output="$out/$name.zip" "HEAD:$name"
     echo "$name.zip"
 done
