@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236" role="img" aria-labelledby="title desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+  <title id="title">NotifyUserChanges</title>
+  <desc id="desc">Une notification avec un changement de présence.</desc>
+  <rect width="360" height="236" rx="16" fill="#17181c"/>
+  <g transform="translate(180 0)"><rect x="-136" y="60" width="272" height="116" rx="16" fill="#2c2f37" stroke="#434752" stroke-width="2"/><circle cx="-84" cy="118" r="32" fill="#5b606e"/><circle cx="-84" cy="111.0" r="9.6" fill="#f4f4f5"/><path d="M-100.6 137.2a16.6 13.4 0 0 1 33.3 0Z" fill="#f4f4f5"/><circle cx="-60" cy="142" r="12" fill="#43a25a" stroke="#2c2f37" stroke-width="5"/><rect x="-32" y="100" width="136" height="10" rx="5" fill="#b4b8c3" /><rect x="-32" y="124" width="96" height="10" rx="5" fill="#434752" /></g>
+</svg>

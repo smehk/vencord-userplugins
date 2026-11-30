@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236" role="img" aria-labelledby="title desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+  <title id="title">InRole</title>
+  <desc id="desc">Un rôle relié à ses membres.</desc>
+  <rect width="360" height="236" rx="16" fill="#17181c"/>
+  <g transform="translate(180 0)"><rect x="-56" y="32" width="112" height="44" rx="10" fill="#25382c" /><text x="0" y="62" font-size="24" font-weight="600" fill="#8fd6a2" text-anchor="middle">@VIP</text><path d="M0 76v46M-84 122v-22H84v22" fill="none" stroke="#b4b8c3" stroke-width="3"/><circle cx="-84" cy="162" r="34" fill="#5b606e"/><circle cx="-84" cy="154.5" r="10.2" fill="#f4f4f5"/><path d="M-101.7 182.4a17.7 14.3 0 0 1 35.4 0Z" fill="#f4f4f5"/><circle cx="0" cy="162" r="34" fill="#5b606e"/><circle cx="0" cy="154.5" r="10.2" fill="#f4f4f5"/><path d="M-17.7 182.4a17.7 14.3 0 0 1 35.4 0Z" fill="#f4f4f5"/><circle cx="84" cy="162" r="34" fill="#5b606e"/><circle cx="84" cy="154.5" r="10.2" fill="#f4f4f5"/><path d="M66.3 182.4a17.7 14.3 0 0 1 35.4 0Z" fill="#f4f4f5"/></g>
+</svg>
