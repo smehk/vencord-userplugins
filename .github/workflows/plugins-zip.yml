@@ -39,6 +39,6 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Plugins" \
             --notes "Un ZIP par plugin, mis à jour automatiquement. Les archives « Source code » ajoutées par GitHub ne sont pas mises à jour."
-          gh release upload plugins "$RUNNER_TEMP"/zips/*.zip --clobber
+          gh release upload plugins "$RUNNER_TEMP"/zips/*.zip Installer-les-plugins.cmd --clobber
           # En dernier : les mises à jour ne sont annoncées qu'une fois les ZIP en ligne.
           gh release upload plugins "$RUNNER_TEMP/zips/updates.json" --clobber

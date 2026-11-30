@@ -6,6 +6,8 @@
 
 Des plugins à installer dans une copie de Vencord compilée depuis les sources. Tu peux passer directement à l’[installation](#installation-et-activation).
 
+**[Installer tous les plugins (Windows)](https://github.com/smehk/vencord-userplugins/releases/download/plugins/Installer-les-plugins.cmd)**
+
 ## Plugins
 
 Clique sur le nom d’un plugin pour télécharger son ZIP, ou sur son dessin pour voir son code.
@@ -121,7 +123,18 @@ Ouvre, depuis le menu d’un utilisateur, une fiche avec ses messages, mentions,
 
 ## Installation et activation
 
-Sur Windows, [Vencord Manager](https://github.com/smehk/vencord-manager-downloads) facilite la compilation et l’application des plugins à Discord. Tu peux aussi suivre les étapes manuelles ci-dessous.
+### Avec Vencord Manager (Windows)
+
+1. Ouvre [Vencord Manager](https://github.com/smehk/vencord-manager-downloads) et attends qu’il ait fini de préparer Vencord.
+2. Télécharge [Installer-les-plugins.cmd](https://github.com/smehk/vencord-userplugins/releases/download/plugins/Installer-les-plugins.cmd), puis double-clique dessus. Il trouve le dossier Vencord utilisé par Vencord Manager et y ajoute tous les plugins.
+3. Dans Vencord Manager, applique Vencord à ton édition de Discord.
+4. Dans Discord, ouvre **Paramètres → Vencord → Plugins**, puis active les plugins que tu veux utiliser.
+
+Tu peux relancer le fichier à tout moment. Il remplace seulement les versions plus anciennes et garde une sauvegarde dans `userplugins-backup`. Si un plugin n’a pas de numéro de version, il te demande avant de le remplacer. Il ne modifie pas les plugins désactivés dans Vencord Manager.
+
+Le fichier n’est pas signé, donc Windows ou ton navigateur peut afficher un avertissement. Tu peux [lire son code](Installer-les-plugins.cmd) avant de le lancer.
+
+### Installation manuelle
 
 1. Prépare une copie de [Vencord depuis les sources](https://docs.vencord.dev/installing/) avec Git, Node.js et la version de pnpm indiquée dans le `package.json` de ton checkout.
 2. Télécharge les plugins souhaités en cliquant sur leur nom. Dans Vencord, crée le dossier `src/userplugins` si nécessaire. Dans ce dossier, crée un dossier du même nom que chaque ZIP, puis extrais directement les fichiers du ZIP dedans, sans ajouter de dossier intermédiaire. Par exemple, AutoWatch doit se trouver dans `src/userplugins/AutoWatch/index.tsx`.
@@ -138,9 +151,9 @@ Sur Windows, [Vencord Manager](https://github.com/smehk/vencord-manager-download
 
 ## Mises à jour
 
-Les plugins installés depuis un ZIP vérifient les mises à jour sur GitHub au démarrage, puis toutes les heures. Quand une nouvelle version est disponible, une notification apparaît dans Discord. Clique dessus pour l’installer et recompiler Vencord, puis clique sur la notification suivante pour redémarrer Discord.
+Les plugins installés avec l’installateur ou depuis un ZIP vérifient les mises à jour sur GitHub au démarrage, puis toutes les heures. Quand une nouvelle version est disponible, une notification apparaît dans Discord. Clique dessus pour l’installer et recompiler Vencord, puis clique sur la notification suivante pour redémarrer Discord.
 
-La mise à jour remplace les fichiers du plugin, y compris tes modifications. La version précédente reste dans le dossier `userplugins-backup` de Vencord. Si ton ZIP ne contient pas de fichier `version.json`, télécharge et installe une fois la nouvelle version à la main.
+La mise à jour remplace les fichiers du plugin, y compris tes modifications. La version précédente reste dans le dossier `userplugins-backup` de Vencord. Si le dossier d’un plugin ne contient pas de fichier `version.json`, lance une fois l’installateur et accepte de le remplacer, ou installe la nouvelle version à la main.
 
 ## Compatibilité et licence
 
