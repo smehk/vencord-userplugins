@@ -11,6 +11,7 @@ import definePlugin from "@utils/types";
 import { React, useLayoutEffect, useState } from "@webpack/common";
 import type { ComponentType, Context, Key } from "react";
 
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 type VideoProps = Record<string, unknown>;
@@ -152,7 +153,7 @@ migratePluginSettings("StreamZoom", "StreamZoomFill");
 export default definePlugin({
     name: "StreamZoom",
     description: "Étend le zoom des partages d’écran et des caméras à tout le lecteur, bandes noires comprises.",
-    authors: [{ name: "0fau", id: 0n }],
+    authors: [ofau, najette],
     restartNeeded: true,
 
     patches: [

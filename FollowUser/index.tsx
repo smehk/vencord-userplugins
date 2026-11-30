@@ -12,6 +12,7 @@ import { User } from "@vencord/discord-types";
 import { findByPropsLazy, findComponentByCodeLazy } from "@webpack";
 import { ChannelStore, Menu, PermissionsBits, PermissionStore, React, SelectedChannelStore, showToast, UserStore, VoiceStateStore } from "@webpack/common";
 
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 const ChannelActions = findByPropsLazy("selectVoiceChannel", "disconnect") as {
@@ -166,7 +167,7 @@ const userMenu: NavContextMenuPatchCallback = (children, { user }: { user?: User
 export default definePlugin({
     name: "FollowUser",
     description: "Follow one user's voice channel changes. Click the heart in the title bar to stop.",
-    authors: [{ name: "0fau", id: 0n }],
+    authors: [ofau, najette],
     settings,
     contextMenus: { "user-context": userMenu },
     patches: [{

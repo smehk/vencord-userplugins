@@ -15,6 +15,7 @@ import { ParticipantType } from "@vencord/discord-types/enums";
 import { findByCodeLazy } from "@webpack";
 import { ChannelRTCStore, FluxDispatcher, PopoutActions, PopoutWindowStore, SelectedChannelStore, showToast, Tooltip, UserStore, useStateFromStores } from "@webpack/common";
 
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 interface TileProps {
@@ -169,7 +170,7 @@ const PlayerControls = ErrorBoundary.wrap(({ tile }: { tile: TileProps; }) => {
 export default definePlugin({
     name: "StreamPopout",
     description: "Ouvre les partages d’écran et les caméras dans des lecteurs indépendants.",
-    authors: [{ name: "0fau", id: 0n }],
+    authors: [ofau, najette],
     restartNeeded: true,
     patches: [{
         find: '.displayName="CallTileOverlay"',
