@@ -1,0 +1,41 @@
+name: ZIP des plugins
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "*.md"
+      - ".github/readme/**"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: plugins-zip
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # Pour créer la release et remplacer ses ZIP
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Créer les ZIP
+        run: bash .github/build-zips.sh "$RUNNER_TEMP/zips"
+
+      # Le tag fixe garde les liens du README identiques d'une version à l'autre.
+      - name: Publier les ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view plugins > /dev/null 2>&1 || gh release create plugins \
+            --target "$GITHUB_SHA" \
+            --title "Plugins" \
+            --notes "Un ZIP par plugin, mis à jour automatiquement. Les archives « Source code » ajoutées par GitHub ne sont pas mises à jour."
+          gh release upload plugins "$RUNNER_TEMP"/zips/*.zip --clobber
