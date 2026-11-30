@@ -8,42 +8,44 @@ Plugins to install in a copy of Vencord built from source. You can skip straight
 
 ## Plugins
 
+Click a plugin’s name to download its ZIP, or its picture to view the code.
+
 <table>
 <tr>
-<td width="30%"><img src=".github/readme/autowatch.svg" width="100%" alt="A screen share opening"></td>
+<td width="30%"><a href="AutoWatch/"><img src=".github/readme/autowatch.svg" width="100%" alt="A screen share opening. View the code"></a></td>
 <td>
 
-### [AutoWatch](AutoWatch/)
+### [AutoWatch](https://github.com/smehk/vencord-userplugins/releases/download/plugins/AutoWatch.zip)
 
 Opens screen shares from selected people in your voice channel. Manage the list from a user’s menu.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/followuser.svg" width="100%" alt="Someone being followed from one voice channel to another"></td>
+<td width="30%"><a href="FollowUser/"><img src=".github/readme/followuser.svg" width="100%" alt="Someone being followed from one voice channel to another. View the code"></a></td>
 <td>
 
-### [FollowUser](FollowUser/)
+### [FollowUser](https://github.com/smehk/vencord-userplugins/releases/download/plugins/FollowUser.zip)
 
 Follows a person you choose from their menu when they change voice channels. The heart in the top bar stops following them. Discord permissions still apply.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/inrole.svg" width="100%" alt="A role linked to its members"></td>
+<td width="30%"><a href="InRole/"><img src=".github/readme/inrole.svg" width="100%" alt="A role linked to its members. View the code"></a></td>
 <td>
 
-### [InRole](InRole/)
+### [InRole](https://github.com/smehk/vencord-userplugins/releases/download/plugins/InRole.zip)
 
 Shows the members of a role from its menu or with the `/inrole` command. The list depends on the members Discord has loaded and may be incomplete.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/joinsound.svg" width="100%" alt="An audio cassette"></td>
+<td width="30%"><a href="JoinSound/"><img src=".github/readme/joinsound.svg" width="100%" alt="An audio cassette. View the code"></a></td>
 <td>
 
-### [JoinSound](JoinSound/)
+### [JoinSound](https://github.com/smehk/vencord-userplugins/releases/download/plugins/JoinSound.zip)
 
 Automatically plays the sound loaded in the Voicemeeter cassette when you join a Discord voice channel. Load a file into the cassette and enable the output that feeds your Discord microphone, such as B1.
 
@@ -52,30 +54,30 @@ Automatically plays the sound loaded in the Voicemeeter cassette when you join a
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/lastonline.svg" width="100%" alt="An offline avatar with the plugin’s French label for “Seen 12 min ago”"></td>
+<td width="30%"><a href="LastOnline/"><img src=".github/readme/lastonline.svg" width="100%" alt="An offline avatar with the plugin’s French label for “Seen 12 min ago”. View the code"></a></td>
 <td>
 
-### [LastOnline](LastOnline/)
+### [LastOnline](https://github.com/smehk/vencord-userplugins/releases/download/plugins/LastOnline.zip)
 
 Shows when someone was last seen online, in direct messages and member lists. The history is local and depends on the presence updates received by the client.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/notifyuserchanges.svg" width="100%" alt="A notification about a presence change"></td>
+<td width="30%"><a href="NotifyUserChanges/"><img src=".github/readme/notifyuserchanges.svg" width="100%" alt="A notification about a presence change. View the code"></a></td>
 <td>
 
-### [NotifyUserChanges](NotifyUserChanges/)
+### [NotifyUserChanges](https://github.com/smehk/vencord-userplugins/releases/download/plugins/NotifyUserChanges.zip)
 
 Tracks presence, profile, name, voice and activity changes for selected people. Includes local history, styles and the animated notification component.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/speakingcolors.svg" width="100%" alt="Three speaking rings in different colors"></td>
+<td width="30%"><a href="SpeakingColors/"><img src=".github/readme/speakingcolors.svg" width="100%" alt="Three speaking rings in different colors. View the code"></a></td>
 <td>
 
-### [SpeakingColors](SpeakingColors/)
+### [SpeakingColors](https://github.com/smehk/vencord-userplugins/releases/download/plugins/SpeakingColors.zip)
 
 Customizes speaking rings and their glow, with a shared color and exceptions for individual people. Each location can be set separately, including the profile picture at the bottom left. The color picker and settings are available from the user menu.
 
@@ -84,10 +86,10 @@ No additional dependencies.
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/streampopout.svg" width="100%" alt="A camera opened in its own window"></td>
+<td width="30%"><a href="StreamPopout/"><img src=".github/readme/streampopout.svg" width="100%" alt="A camera opened in its own window. View the code"></a></td>
 <td>
 
-### [StreamPopout](StreamPopout/)
+### [StreamPopout](https://github.com/smehk/vencord-userplugins/releases/download/plugins/StreamPopout.zip)
 
 Opens each screen share or active camera in its own resizable window. Several windows can stay open.
 
@@ -96,24 +98,22 @@ For a camera, the red button closes the window and returns the camera to the cal
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/streamzoom.svg" width="100%" alt="An image zoomed in to twice its size"></td>
+<td width="30%"><a href="StreamZoom/"><img src=".github/readme/streamzoom.svg" width="100%" alt="An image zoomed in to twice its size. View the code"></a></td>
 <td>
 
-### [StreamZoom](StreamZoom/)
+### [StreamZoom](https://github.com/smehk/vencord-userplugins/releases/download/plugins/StreamZoom.zip)
 
 Extends zoom for screen shares and active cameras to the whole player, including the black bars. Zoom with the mouse wheel, then drag the image to move it. At 1×, the framing stays normal.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/userlookup.svg" width="100%" alt="A profile record with its sections"></td>
+<td width="30%"><a href="Lookup/"><img src=".github/readme/userlookup.svg" width="100%" alt="A profile record with its sections. View the code"></a></td>
 <td>
 
-### [UserLookup](Lookup/)
+### [UserLookup](https://github.com/smehk/vencord-userplugins/releases/download/plugins/Lookup.zip)
 
-Opens an activity record from the user menu. Its folder is named `Lookup`.
-
-**Requires:** Discord Desktop with Vencord and the third-party BrixHub service.
+Opens a record from a user’s menu with their messages, mentions, voice sessions, media, streams and identity details, along with their name and avatar history.
 
 </td>
 </tr>
@@ -124,7 +124,7 @@ Opens an activity record from the user menu. Its folder is named `Lookup`.
 On Windows, [Vencord Manager](https://github.com/smehk/vencord-manager-downloads/blob/main/README.en.md) makes it easier to build the plugins and apply them to Discord. You can also follow the manual steps below.
 
 1. Set up a copy of [Vencord from source](https://docs.vencord.dev/installing/) with Git, Node.js and the pnpm version listed in your checkout’s `package.json`.
-2. In Vencord, create the `src/userplugins` folder if needed. Copy each folder you want from this repository directly into `src/userplugins`, without adding an extra folder in between. For example, AutoWatch must be located at `src/userplugins/AutoWatch/index.tsx`.
+2. Download the plugins you want by clicking their names. In Vencord, create the `src/userplugins` folder if needed. Inside it, create a folder with the same name as each ZIP, then extract the ZIP’s files directly into that folder, without adding an extra folder in between. For example, AutoWatch must be located at `src/userplugins/AutoWatch/index.tsx`.
 3. From the Vencord root folder, run the following commands.
 
    ```shell

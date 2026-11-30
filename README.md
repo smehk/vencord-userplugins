@@ -8,42 +8,44 @@ Des plugins à installer dans une copie de Vencord compilée depuis les sources.
 
 ## Plugins
 
+Clique sur le nom d’un plugin pour télécharger son ZIP, ou sur son dessin pour voir son code.
+
 <table>
 <tr>
-<td width="30%"><img src=".github/readme/autowatch.svg" width="100%" alt="Un partage d’écran qui s’ouvre"></td>
+<td width="30%"><a href="AutoWatch/"><img src=".github/readme/autowatch.svg" width="100%" alt="Un partage d’écran qui s’ouvre. Voir le code"></a></td>
 <td>
 
-### [AutoWatch](AutoWatch/)
+### [AutoWatch](https://github.com/smehk/vencord-userplugins/releases/download/plugins/AutoWatch.zip)
 
 Ouvre les partages d’écran des personnes sélectionnées dans ton salon vocal. La liste se règle depuis le menu d’un utilisateur.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/followuser.svg" width="100%" alt="Une personne suivie d’un salon vocal à l’autre"></td>
+<td width="30%"><a href="FollowUser/"><img src=".github/readme/followuser.svg" width="100%" alt="Une personne suivie d’un salon vocal à l’autre. Voir le code"></a></td>
 <td>
 
-### [FollowUser](FollowUser/)
+### [FollowUser](https://github.com/smehk/vencord-userplugins/releases/download/plugins/FollowUser.zip)
 
 Suit les changements de salon vocal d’une personne choisie via son menu. Le cœur de la barre du haut arrête le suivi. Les droits Discord continuent de s’appliquer.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/inrole.svg" width="100%" alt="Un rôle relié à ses membres"></td>
+<td width="30%"><a href="InRole/"><img src=".github/readme/inrole.svg" width="100%" alt="Un rôle relié à ses membres. Voir le code"></a></td>
 <td>
 
-### [InRole](InRole/)
+### [InRole](https://github.com/smehk/vencord-userplugins/releases/download/plugins/InRole.zip)
 
 Affiche les membres d’un rôle depuis son menu ou avec la commande `/inrole`. La liste dépend des membres chargés par Discord et peut être incomplète.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/joinsound.svg" width="100%" alt="Une cassette audio"></td>
+<td width="30%"><a href="JoinSound/"><img src=".github/readme/joinsound.svg" width="100%" alt="Une cassette audio. Voir le code"></a></td>
 <td>
 
-### [JoinSound](JoinSound/)
+### [JoinSound](https://github.com/smehk/vencord-userplugins/releases/download/plugins/JoinSound.zip)
 
 Joue automatiquement le son chargé dans la cassette de Voicemeeter dès que tu rejoins un salon vocal Discord. Charge un fichier dans la cassette et active la sortie qui alimente le micro Discord, par exemple B1.
 
@@ -52,30 +54,30 @@ Joue automatiquement le son chargé dans la cassette de Voicemeeter dès que tu 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/lastonline.svg" width="100%" alt="Un avatar hors ligne avec la mention « Vu il y a 12 min »"></td>
+<td width="30%"><a href="LastOnline/"><img src=".github/readme/lastonline.svg" width="100%" alt="Un avatar hors ligne avec la mention « Vu il y a 12 min ». Voir le code"></a></td>
 <td>
 
-### [LastOnline](LastOnline/)
+### [LastOnline](https://github.com/smehk/vencord-userplugins/releases/download/plugins/LastOnline.zip)
 
 Indique la dernière présence observée dans les messages privés et les listes de membres. L’historique est local et dépend des présences reçues par le client.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/notifyuserchanges.svg" width="100%" alt="Une notification de changement de présence"></td>
+<td width="30%"><a href="NotifyUserChanges/"><img src=".github/readme/notifyuserchanges.svg" width="100%" alt="Une notification de changement de présence. Voir le code"></a></td>
 <td>
 
-### [NotifyUserChanges](NotifyUserChanges/)
+### [NotifyUserChanges](https://github.com/smehk/vencord-userplugins/releases/download/plugins/NotifyUserChanges.zip)
 
 Suit les changements de présence, de profil, de pseudo, de vocal et d’activité des personnes sélectionnées. Inclut l’historique local, les styles et le composant de notifications animées.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/speakingcolors.svg" width="100%" alt="Trois anneaux de parole de couleurs différentes"></td>
+<td width="30%"><a href="SpeakingColors/"><img src=".github/readme/speakingcolors.svg" width="100%" alt="Trois anneaux de parole de couleurs différentes. Voir le code"></a></td>
 <td>
 
-### [SpeakingColors](SpeakingColors/)
+### [SpeakingColors](https://github.com/smehk/vencord-userplugins/releases/download/plugins/SpeakingColors.zip)
 
 Personnalise les anneaux de parole et leur halo, avec une couleur commune et des exceptions par personne. Chaque emplacement est réglable séparément, y compris la photo de profil en bas à gauche. Le menu utilisateur donne accès au sélecteur de couleur et aux paramètres.
 
@@ -84,10 +86,10 @@ Aucune dépendance supplémentaire.
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/streampopout.svg" width="100%" alt="Une caméra ouverte dans sa propre fenêtre"></td>
+<td width="30%"><a href="StreamPopout/"><img src=".github/readme/streampopout.svg" width="100%" alt="Une caméra ouverte dans sa propre fenêtre. Voir le code"></a></td>
 <td>
 
-### [StreamPopout](StreamPopout/)
+### [StreamPopout](https://github.com/smehk/vencord-userplugins/releases/download/plugins/StreamPopout.zip)
 
 Ouvre chaque partage d’écran ou caméra active dans sa propre fenêtre redimensionnable. Plusieurs fenêtres peuvent rester ouvertes.
 
@@ -96,24 +98,22 @@ Pour une caméra, le bouton rouge ferme la fenêtre et la ramène dans l’appel
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/streamzoom.svg" width="100%" alt="Une image agrandie deux fois"></td>
+<td width="30%"><a href="StreamZoom/"><img src=".github/readme/streamzoom.svg" width="100%" alt="Une image agrandie deux fois. Voir le code"></a></td>
 <td>
 
-### [StreamZoom](StreamZoom/)
+### [StreamZoom](https://github.com/smehk/vencord-userplugins/releases/download/plugins/StreamZoom.zip)
 
 Étend le zoom des partages d’écran et des caméras actives à tout le lecteur, bandes noires comprises. Zoome avec la molette, puis fais glisser l’image pour la déplacer. À 1×, le cadrage reste normal.
 
 </td>
 </tr>
 <tr>
-<td width="30%"><img src=".github/readme/userlookup.svg" width="100%" alt="Une fiche de profil avec ses rubriques"></td>
+<td width="30%"><a href="Lookup/"><img src=".github/readme/userlookup.svg" width="100%" alt="Une fiche de profil avec ses rubriques. Voir le code"></a></td>
 <td>
 
-### [UserLookup](Lookup/)
+### [UserLookup](https://github.com/smehk/vencord-userplugins/releases/download/plugins/Lookup.zip)
 
-Ouvre une fiche d’activité depuis le menu utilisateur. Son dossier s’appelle `Lookup`.
-
-**Nécessite :** Discord Desktop avec Vencord et le service tiers BrixHub.
+Ouvre, depuis le menu d’un utilisateur, une fiche avec ses messages, mentions, sessions vocales, médias, streams et informations d’identité, ainsi que l’historique de ses pseudos et avatars.
 
 </td>
 </tr>
@@ -124,7 +124,7 @@ Ouvre une fiche d’activité depuis le menu utilisateur. Son dossier s’appell
 Sur Windows, [Vencord Manager](https://github.com/smehk/vencord-manager-downloads) facilite la compilation et l’application des plugins à Discord. Tu peux aussi suivre les étapes manuelles ci-dessous.
 
 1. Prépare une copie de [Vencord depuis les sources](https://docs.vencord.dev/installing/) avec Git, Node.js et la version de pnpm indiquée dans le `package.json` de ton checkout.
-2. Dans Vencord, crée le dossier `src/userplugins` si nécessaire. Copie directement chaque dossier souhaité depuis ce dépôt dans `src/userplugins`, sans ajouter de dossier intermédiaire. Par exemple, AutoWatch doit se trouver dans `src/userplugins/AutoWatch/index.tsx`.
+2. Télécharge les plugins souhaités en cliquant sur leur nom. Dans Vencord, crée le dossier `src/userplugins` si nécessaire. Dans ce dossier, crée un dossier du même nom que chaque ZIP, puis extrais directement les fichiers du ZIP dedans, sans ajouter de dossier intermédiaire. Par exemple, AutoWatch doit se trouver dans `src/userplugins/AutoWatch/index.tsx`.
 3. Depuis la racine de Vencord, exécute les commandes suivantes.
 
    ```shell
