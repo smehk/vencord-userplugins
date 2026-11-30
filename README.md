@@ -1,12 +1,14 @@
-<h1 align="center">
+<p align="center">
   <img src=".github/readme/hero.svg" width="100%" alt="Plugins utilisateurs pour Vencord">
-</h1>
+</p>
 
 **Français** · [English](README.en.md)
 
-Des plugins à installer dans une copie de Vencord compilée depuis les sources. Tu peux passer directement à l’[installation](#installation-et-activation).
+Ajoute tous les plugins à Vencord avec l’installateur, ou télécharge seulement ceux que tu veux dans la [liste](#plugins).
 
-**[Installer tous les plugins (Windows)](https://github.com/smehk/vencord-userplugins/releases/download/plugins/Installer-les-plugins.cmd)**
+<a href="https://github.com/smehk/vencord-userplugins/releases/download/plugins/Installer-les-plugins.cmd"><img src=".github/readme/installer.svg" width="264" alt="Télécharger l’installateur"></a>
+
+Pour Windows, avec [Vencord Manager](https://github.com/smehk/vencord-manager-downloads) · [Voir&nbsp;les&nbsp;étapes](#installation-et-activation)
 
 ## Plugins
 
