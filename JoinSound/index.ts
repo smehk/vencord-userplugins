@@ -9,6 +9,7 @@ import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { findStoreLazy } from "@webpack";
 import { SelectedChannelStore, showToast } from "@webpack/common";
 
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 const RTCConnectionStore = findStoreLazy("RTCConnectionStore");
@@ -84,7 +85,7 @@ function scheduleCheck() {
 export default definePlugin({
     name: "JoinSound",
     description: "Joue automatiquement le son chargé dans la cassette de Voicemeeter dès que tu rejoins un salon vocal Discord.",
-    authors: [{ name: "0fau", id: 0n }],
+    authors: [ofau, najette],
     settings,
     start() {
         startUpdater("JoinSound", "JoinSound");

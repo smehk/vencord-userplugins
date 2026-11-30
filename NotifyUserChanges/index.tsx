@@ -21,6 +21,7 @@ import type { ComponentType, ReactNode } from "react";
 
 import { AnchoredSelect } from "./AnchoredSelect";
 import { Account, Action, actions, changesBetween, defaultPreferences, durationText, getLoggedStatusTransition, interruptSessions, LogEntry, notificationTarget, recordChange, Session, Snapshot, statusLabels } from "./model";
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 let account: Account = { people: {}, logs: [] };
@@ -558,7 +559,7 @@ function rebase() {
 export default definePlugin({
     name: "NotifyUserChanges",
     description: "",
-    authors: [{ name: "0fau", id: 0n }],
+    authors: [ofau, najette],
     settings,
     contextMenus: { "user-context": userMenu },
     patches: [{

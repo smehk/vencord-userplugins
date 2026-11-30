@@ -11,6 +11,7 @@ import definePlugin, { OptionType } from "@utils/types";
 import { User } from "@vencord/discord-types";
 import { PresenceStore, React, showToast, UserStore } from "@webpack/common";
 
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 const settings = definePluginSettings({
@@ -125,8 +126,9 @@ export default definePlugin({
     name: "LastOnline",
     description: "Affiche la dernière présence observée à côté des pseudos dans les messages privés et les listes de membres.",
     authors: [
-        { name: "0fau", id: 0n },
-        { name: "Nick", id: 0n }
+        ofau,
+        { name: "Nick", id: 0n },
+        najette
     ],
     settings,
     renderMemberListDecorator: ({ user }) => <RecentlyOffline user={user} />,

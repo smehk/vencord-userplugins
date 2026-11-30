@@ -18,6 +18,7 @@ import { ContextMenuApi, Menu, Modal, openModal, ReactDOM, useLayoutEffect, useR
 import type { CSSProperties } from "react";
 
 import { ColorPicker, hexColor } from "./ColorPicker";
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 const nativeGreen = "#43a25a";
@@ -192,7 +193,7 @@ function refreshSpeakingStyle() {
 export default definePlugin({
     name: "SpeakingColors",
     description: "Personnalise les couleurs de parole dans la liste des salons et les appels.",
-    authors: [{ name: "0fau", id: 0n }, { name: "najette", id: 0n }],
+    authors: [ofau, najette],
     settings,
     restartNeeded: true,
 

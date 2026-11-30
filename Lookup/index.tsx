@@ -16,6 +16,7 @@ import type { MessageAttachment, RenderModalProps, User } from "@vencord/discord
 import { findByCodeLazy, findComponentByCodeLazy } from "@webpack";
 import { ChannelRouter, ChannelStore, Constants, GuildMemberCountStore, GuildStore, IconUtils, Menu, Modal, NavigationRouter, openMediaModal, openModal, Parser, PermissionsBits, PermissionStore, Popout, React, RestAPI, SelectedChannelStore, UserStore, UserUtils } from "@webpack/common";
 
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 migratePluginSettings("UserLookup", "BrixLookup");
@@ -589,7 +590,7 @@ const menu: NavContextMenuPatchCallback = (children, { user }: { user?: User; })
 export default definePlugin({
     name: "UserLookup",
     description: "Affiche la fiche d’activité fournie par BrixHub, un service tiers, après accord et sur demande.",
-    authors: [{ name: "0fau", id: 0n }],
+    authors: [ofau, najette],
     contextMenus: { "user-context": menu },
 
     start() {

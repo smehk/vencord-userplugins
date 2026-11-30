@@ -19,6 +19,7 @@ import { GuildMember } from "@vencord/discord-types";
 import { GuildMemberStore, GuildRoleStore, Menu, Parser } from "@webpack/common";
 
 import { showInRoleModal } from "./RoleMembersModal";
+import { najette } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 const DeveloperMode = getUserSettingLazy<boolean>("appearance", "developerMode");
@@ -40,7 +41,7 @@ function getMembersInRole(roleId: string, guildId: string) {
 export default definePlugin({
     name: "InRole",
     description: "Know who is in a role with the role context menu or /inrole command (read plugin info!)",
-    authors: [Devs.nin0dev],
+    authors: [Devs.nin0dev, najette],
     dependencies: ["UserSettingsAPI"],
     start() {
         startUpdater("InRole", "InRole");

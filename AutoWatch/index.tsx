@@ -12,6 +12,7 @@ import { ApplicationStream, User } from "@vencord/discord-types";
 import { findByCodeLazy, findByPropsLazy } from "@webpack";
 import { ApplicationStreamingStore, Menu, UserStore, VoiceStateStore } from "@webpack/common";
 
+import { najette, ofau } from "./authors";
 import { startUpdater, stopUpdater } from "./updater";
 
 const watch = findByCodeLazy('type:"STREAM_WATCH"', ".selectParticipant(");
@@ -122,7 +123,7 @@ function scheduleCheck() {
 export default definePlugin({
     name: "AutoWatch",
     description: "Ouvre les partages d’écran des utilisateurs de ta liste dans ton salon vocal.",
-    authors: [{ name: "0fau", id: 0n }],
+    authors: [ofau, najette],
     settings,
     contextMenus: { "user-context": menu },
     start() {
