@@ -6,7 +6,7 @@
 
 Add all the plugins to Vencord with the installer, or download only the ones you want from the [list](#plugins).
 
-<a href="https://github.com/smehk/vencord-userplugins/releases/download/plugins/Installer-les-plugins.cmd"><img src=".github/readme/installer.en.svg" width="248" alt="Download the installer"></a>
+<a href="https://github.com/smehk/vencord-userplugins/releases/download/plugins/Plugins-Vencord.exe"><img src=".github/readme/installer.en.svg" width="248" alt="Download the installer"></a>
 
 For Windows, with [Vencord Manager](https://github.com/smehk/vencord-manager-downloads/blob/main/README.en.md) · [See&nbsp;the&nbsp;steps](#installation-and-activation)
 
@@ -128,13 +128,13 @@ Opens a record from a user’s menu with their messages, mentions, voice session
 ### With Vencord Manager (Windows)
 
 1. Open [Vencord Manager](https://github.com/smehk/vencord-manager-downloads/blob/main/README.en.md) and wait until it finishes setting up Vencord.
-2. Download [Installer-les-plugins.cmd](https://github.com/smehk/vencord-userplugins/releases/download/plugins/Installer-les-plugins.cmd), then double-click it. It finds the Vencord folder used by Vencord Manager and adds all the plugins to it.
+2. Download and open [Plugins-Vencord.exe](https://github.com/smehk/vencord-userplugins/releases/download/plugins/Plugins-Vencord.exe), then click **Install**. The installer finds the Vencord folder used by Vencord Manager. It shows the progress of each plugin and, if one is blocked, the reason.
 3. In Vencord Manager, apply Vencord to your Discord edition.
 4. In Discord, open **Settings → Vencord → Plugins**, then enable the plugins you want to use.
 
-You can run the file again at any time. It only replaces older versions and keeps a backup outside Vencord, in `%LOCALAPPDATA%\VencordUserplugins\sauvegardes`. If a plugin has no version number, it asks before replacing it. It leaves plugins disabled in Vencord Manager unchanged.
+You can open the installer again at any time. It only replaces older versions and keeps a backup outside Vencord, in `%LOCALAPPDATA%\VencordUserplugins\sauvegardes`. If a plugin has no version number, it only replaces it if you tick **Replace**. It leaves plugins disabled in Vencord Manager unchanged.
 
-The file is not signed, so Windows or your browser may show a warning. You can [read its code](Installer-les-plugins.cmd) before running it. If Windows controlled folder access blocks PowerShell, the file changes nothing and explains what to do.
+The installer is not signed, so Windows or your browser may show a warning. GitHub builds it from its [public code](.github/installer/). If Windows controlled folder access blocks it, it changes nothing and explains what to do.
 
 ### Manual installation
 
@@ -155,7 +155,7 @@ The file is not signed, so Windows or your browser may show a warning. You can [
 
 Plugins installed with the installer or from a ZIP check GitHub for updates at startup, then every hour. When a new version is available, a notification appears in Discord. Click it to install the update and rebuild Vencord, then click the next notification to restart Discord. These notifications are in French.
 
-An update replaces the plugin’s files, including any changes you made. The previous version is kept in Vencord’s `userplugins-backup` folder. If a plugin’s folder doesn’t contain a `version.json` file, run the installer once and agree to replace it, or install the new version manually.
+An update replaces the plugin’s files, including any changes you made. The previous version is kept in Vencord’s `userplugins-backup` folder. If a plugin’s folder doesn’t contain a `version.json` file, open the installer and tick **Replace**, or install the new version manually.
 
 ## Compatibility and license
 
