@@ -83,7 +83,7 @@ Suit les changements de présence, de profil, de pseudo, de vocal et d’activit
 
 ### [SpeakingColors](https://github.com/smehk/vencord-userplugins/releases/download/plugins/SpeakingColors.zip)
 
-Personnalise les anneaux de parole et leur halo, avec une couleur commune et des exceptions par personne. Chaque emplacement est réglable séparément, y compris la photo de profil en bas à gauche. Le menu utilisateur donne accès au sélecteur de couleur et aux paramètres.
+Personnalise les anneaux de parole et leur halo partout dans Discord, y compris dans les appels en MP, avec une couleur commune et des exceptions par personne. Les emplacements principaux sont réglables séparément, y compris la photo de profil en bas à gauche. Le menu utilisateur donne accès au sélecteur de couleur et aux paramètres.
 
 Aucune dépendance supplémentaire.
 
