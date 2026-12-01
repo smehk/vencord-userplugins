@@ -25,7 +25,7 @@ const nativeGreen = "#43a25a";
 const settings = definePluginSettings({
     sidebar: { type: OptionType.BOOLEAN, description: "Afficher l’anneau dans la liste des salons.", default: true },
     connected: { type: OptionType.BOOLEAN, description: "Afficher l’anneau sous Voix connectée.", default: true },
-    call: { type: OptionType.BOOLEAN, description: "Afficher l’anneau dans la grande vue de l’appel.", default: true },
+    call: { type: OptionType.BOOLEAN, description: "Afficher l’anneau dans les appels, y compris en MP.", default: true },
     profile: { type: OptionType.BOOLEAN, description: "Afficher l’anneau autour de ma photo de profil en bas à gauche.", default: true },
     halo: { type: OptionType.BOOLEAN, description: "Afficher un halo lumineux autour des anneaux de parole.", default: true },
     sidebarName: { type: OptionType.BOOLEAN, description: "Colorer le pseudo dans la liste des salons quand la personne parle.", default: false },
@@ -35,6 +35,13 @@ const settings = definePluginSettings({
 });
 
 type Surface = "sidebar" | "connected" | "call";
+
+function getColor(userId?: string) {
+    const { colors, defaultColor } = settings.store;
+    const color = userId && colors[userId];
+    if (color && hexColor.test(color)) return color;
+    return hexColor.test(defaultColor) ? defaultColor : nativeGreen;
+}
 
 function removeOverride(userId: string) {
     const colors = { ...settings.store.colors };
@@ -131,7 +138,7 @@ function useColor(surface: Surface, id: string) {
     };
 }
 
-function ringStyle(style: CSSProperties, { color, ring, halo }: ReturnType<typeof useColor>, speaking = false, surface: Surface = "sidebar"): CSSProperties {
+function ringStyle(style: CSSProperties, { color, ring, halo }: ReturnType<typeof useColor>, speaking = false, surface: Surface = "sidebar", outside = surface === "sidebar"): CSSProperties {
     const { boxShadow } = style;
     const hasNativeRing = boxShadow && /var\(--status-speaking\)|Highlight/.test(boxShadow);
     if (!hasNativeRing && !speaking) return style;
@@ -142,7 +149,7 @@ function ringStyle(style: CSSProperties, { color, ring, halo }: ReturnType<typeo
         : "inset 0 0 0 1.5px " + color;
     if (!halo) return { ...style, boxShadow: outline };
     const tint = "color-mix(in srgb, " + color + " 65%, transparent)";
-    const glow = surface === "sidebar" ? "0 0 5px " + tint : "inset 0 0 " + (surface === "call" ? "12px 2px " : "6px 1px ") + tint;
+    const glow = outside ? "0 0 5px " + tint : "inset 0 0 " + (surface === "call" ? "12px 2px " : "6px 1px ") + tint;
     return { ...style, boxShadow: outline + ", " + glow };
 }
 
@@ -175,13 +182,15 @@ function refreshSpeakingStyle() {
     const profileColor = selectedProfileColor && hexColor.test(selectedProfileColor) ? selectedProfileColor : color;
     const profileShadow = profileAvatar + ' [style*="--status-speaking"]';
     const profileRules = [
-        profileAvatar + " { --status-speaking: " + (profile ? profileColor : "transparent") + "; }",
+        profileAvatar + " { --status-speaking: " + (profile ? profileColor : "transparent") + "; --vc-speaking-color: " + profileColor + "; }",
         ...(!profile ? [profileShadow + " { box-shadow: none !important; }"] : []),
         ...(profile && halo ? [profileShadow + " { box-shadow: inset 0 0 0 2px " + profileColor
             + ", inset 0 0 6px 1px color-mix(in srgb, " + profileColor + " 65%, transparent) !important; }"] : []),
     ];
 
     speakingStyle.textContent = [
+        // Covers every place that uses Discord's green without saying who is speaking.
+        ":is(.theme-dark, .theme-light, .theme-darker, .theme-midnight) { --status-speaking: " + color + " !important; }",
         ...profileRules,
         list + " " + row + " { --vc-sidebar-speaking-color: " + color + "; }",
         perUser,
@@ -192,7 +201,7 @@ function refreshSpeakingStyle() {
 
 export default definePlugin({
     name: "SpeakingColors",
-    description: "Personnalise les couleurs de parole dans la liste des salons et les appels.",
+    description: "Personnalise les couleurs de parole partout dans Discord.",
     authors: [ofau, najette],
     settings,
     restartNeeded: true,
@@ -252,6 +261,38 @@ export default definePlugin({
                 },
             ],
         },
+        {
+            // Round avatars in calls, including DMs.
+            find: /\{userId:\i,size:\i,voiceStatus:\i,muted:\i=!1/,
+            replacement: {
+                match: /(?<=\{userId:(\i),size:\i,voiceStatus:.{0,600}?\i=)\(0,\i\.\i\)\(\{voiceStatus:\i,voiceDb:\i\}\)/,
+                replace: '$self.useRing($&,"call",$1,true)',
+            },
+        },
+        {
+            // The avatar shared by the rest of Discord.
+            find: /\{src:\i,voiceStatus:\i,className:\i,voiceDb:\i=-1\/0/,
+            replacement: {
+                match: /(?<=\{src:(\i),voiceStatus:\i,className:\i,voiceDb:.{0,100}?\i=)\(0,\i\.\i\)\(\{voiceStatus:\i,voiceDb:\i,spreadDirection:\i\.\i\.INSET_ONLY,maxInnerSpreadRadius:4,\.\.\.\i\}\)/,
+                replace: "$self.avatarRing($&,$1)",
+            },
+        },
+        {
+            // Overlay
+            find: "hideIfVolumeMissing:!0",
+            replacement: {
+                match: /(?<=locked:\i=!1,user:(\i),nick:.{0,6000}?\(0,\i\.jsxs\)\(\i\.\i,\{)(?=innerRef:\i,className:\i\(\)\(\i\.\i,\{\[\i\.\i\]:\i,\[\i\.\i\]:\i,\[\i\.\i\]:!\i)/g,
+                replace: "style:$self.speakerStyle($1.id),",
+            },
+        },
+        {
+            // List of the people speaking
+            find: /src:\i\?\?\i\.user\.getAvatarURL\(\i\.guild_id,24\)/,
+            replacement: {
+                match: /(?=onContextMenu:\i,children:\(0,\i\.jsx\)\(\i\.\i,\{src:\i\?\?(\i)\.user\.getAvatarURL\(\i\.guild_id,24\),[^{}]{0,150}voiceStatus:)/,
+                replace: "style:$self.speakerStyle($1.id),",
+            },
+        },
     ],
 
     useColor,
@@ -259,7 +300,23 @@ export default definePlugin({
         return { ...ringStyle(style, colors, speaking), "--vc-sidebar-ring-handled": 1 };
     },
 
-    useRing(style: CSSProperties, surface: Surface, id: string) {
-        return ringStyle(style, useColor(surface, id), false, surface);
+    useRing(style: CSSProperties, surface: Surface, id: string, outside?: boolean) {
+        return ringStyle(style, useColor(surface, id), false, surface, outside);
+    },
+
+    // Not a hook, because Discord shows too many avatars for each one to watch the settings.
+    avatarRing(style: CSSProperties, src?: string | null): CSSProperties {
+        if (!style.boxShadow?.includes("var(--status-speaking)")) return style;
+        const id = /\/(?:users|avatars)\/(\d+)\//.exec(src ?? "")?.[1];
+        // Without an ID in the address, such as for default avatars, speakerStyle may give the color.
+        const color = id && Object.hasOwn(settings.store.colors, id) ? getColor(id) : "var(--vc-speaking-color, " + getColor() + ")";
+        const glow = settings.store.halo ? ", inset 0 0 6px 1px color-mix(in srgb, var(--status-speaking) 65%, transparent)" : "";
+        return { ...style, "--status-speaking": color, boxShadow: style.boxShadow + glow } as CSSProperties;
+    },
+
+    // The overlay also draws an outline with Discord's --green-300.
+    speakerStyle(id: string) {
+        const color = getColor(id);
+        return { "--vc-speaking-color": color, "--green-300": color } as CSSProperties;
     },
 });
