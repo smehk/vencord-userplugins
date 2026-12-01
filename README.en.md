@@ -83,7 +83,7 @@ Tracks presence, profile, name, voice and activity changes for selected people. 
 
 ### [SpeakingColors](https://github.com/smehk/vencord-userplugins/releases/download/plugins/SpeakingColors.zip)
 
-Customizes speaking rings and their glow, with a shared color and exceptions for individual people. Each location can be set separately, including the profile picture at the bottom left. The color picker and settings are available from the user menu.
+Customizes speaking rings and their glow throughout Discord, including DM calls, with a shared color and exceptions for individual people. The main locations can be set separately, including the profile picture at the bottom left. The color picker and settings are available from the user menu.
 
 No additional dependencies.
 
