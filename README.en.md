@@ -16,6 +16,16 @@ Click a plugin’s name to download its ZIP, or its picture to view the code.
 
 <table>
 <tr>
+<td width="30%"><a href="PluginManager/">Source code</a></td>
+<td>
+
+### [Plugin Manager](https://github.com/smehk/vencord-userplugins/releases/download/plugins/PluginManager.zip)
+
+Installs and enables new plugins from this repository, and updates plugins installed from a ZIP. Choose manual or automatic updates in its settings. Restart Discord to apply changes after the build. Requires Discord Desktop and a Vencord source checkout.
+
+</td>
+</tr>
+<tr>
 <td width="30%"><a href="AutoWatch/"><img src=".github/readme/autowatch.svg" width="100%" alt="A screen share opening. View the code"></a></td>
 <td>
 
