@@ -21,14 +21,17 @@ for dir in */; do
     name=${dir%/}
     [[ -f "$name/index.ts" || -f "$name/index.tsx" ]] || continue
 
-    # Tous les plugins doivent avoir la même copie du système de mise à jour.
-    first=${first:-$name}
-    for file in updater.ts updaterNative.ts; do
-        if ! cmp -s "$first/$file" "$name/$file"; then
-            echo "$name/$file manque ou diffère de $first/$file." >&2
-            exit 1
-        fi
-    done
+    # Plugin Manager utilise son propre système de mise à jour.
+    if [[ "$name" != PluginManager ]]; then
+        # Tous les plugins doivent avoir la même copie du système de mise à jour.
+        first=${first:-$name}
+        for file in updater.ts updaterNative.ts; do
+            if ! cmp -s "$first/$file" "$name/$file"; then
+                echo "$name/$file manque ou diffère de $first/$file." >&2
+                exit 1
+            fi
+        done
+    fi
 
     # La licence accompagne chaque plugin, sauf s'il a déjà la sienne.
     license=()

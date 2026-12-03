@@ -16,6 +16,16 @@ Clique sur le nom d’un plugin pour télécharger son ZIP, ou sur son dessin po
 
 <table>
 <tr>
+<td width="30%"><a href="PluginManager/">Code source</a></td>
+<td>
+
+### [Plugin Manager](https://github.com/smehk/vencord-userplugins/releases/download/plugins/PluginManager.zip)
+
+Installe les nouveaux plugins de ce dépôt, les active, et met à jour les versions installées depuis un ZIP. Dans ses paramètres, choisis le mode manuel ou automatique. Un redémarrage de Discord applique les changements après la compilation. Nécessite Discord Desktop et un dossier Vencord compilable depuis les sources.
+
+</td>
+</tr>
+<tr>
 <td width="30%"><a href="AutoWatch/"><img src=".github/readme/autowatch.svg" width="100%" alt="Un partage d’écran qui s’ouvre. Voir le code"></a></td>
 <td>
 
